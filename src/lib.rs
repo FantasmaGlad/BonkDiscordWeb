@@ -33,7 +33,8 @@ use axum::http::{HeaderName, HeaderValue, header};
 use axum::middleware::{from_fn, from_fn_with_state, map_response_with_state};
 use axum::response::Response;
 use axum::routing::{get, post};
-use bot_chat::{Bot, Limiter};
+use bot_chat::Bot;
+use bot_core::Limiter;
 
 pub use interactions::{PublicKey, PublicKeyError};
 pub use visitors::visitors;

@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 use axum::extract::{Path, Query, State};
 use axum::response::{IntoResponse, Response};
 use bot_catalog::{Change, ChangeKind, Publication};
-use bot_chat::moment;
+use bot_core::moment;
 
 use crate::Shared;
 use crate::missing::missing;

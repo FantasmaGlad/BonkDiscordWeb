@@ -6,7 +6,7 @@ use std::fmt::Write as _;
 use axum::extract::State;
 use axum::http::header;
 use axum::response::IntoResponse;
-use bot_chat::{Component, moment};
+use bot_core::{Component, moment};
 
 use crate::incidents::{lasted, latest_first};
 use crate::page::escape;

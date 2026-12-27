@@ -3,7 +3,7 @@
 
 use std::fmt::Write as _;
 
-use bot_chat::moment;
+use bot_core::moment;
 
 const HOUR: u64 = 3600;
 const DAY: u64 = 24;

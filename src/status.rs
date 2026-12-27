@@ -7,7 +7,7 @@ use axum::Json;
 use axum::extract::{Query, State};
 use axum::http::{StatusCode, header};
 use axum::response::{Html, IntoResponse};
-use bot_chat::{Component, moment};
+use bot_core::{Component, moment};
 use serde::{Deserialize, Serialize};
 
 use crate::chart::{self, PERIODS, Period};

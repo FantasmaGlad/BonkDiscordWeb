@@ -3,7 +3,7 @@
 
 use axum::extract::{Query, State};
 use axum::response::{IntoResponse, Response};
-use bot_chat::{Component, moment};
+use bot_core::{Component, moment};
 use bot_store::Incident;
 
 use crate::missing::missing;

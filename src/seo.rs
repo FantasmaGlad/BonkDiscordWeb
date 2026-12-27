@@ -6,7 +6,7 @@ use std::fmt::Write as _;
 use axum::extract::State;
 use axum::http::{HeaderName, header};
 use axum::response::{Html, IntoResponse};
-use bot_chat::moment;
+use bot_core::moment;
 
 use crate::commands::{has_example, slug};
 use crate::links::{SECTIONS, items};

@@ -8,7 +8,7 @@ use axum::http::{StatusCode, header};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use bot_catalog::{Image, Query as Filter, Sum, Verdict};
-use bot_chat::{Component, moment};
+use bot_core::{Component, moment};
 use bot_simulation::COMMANDS;
 use serde::Deserialize;
 use serde_json::{Value, json};
