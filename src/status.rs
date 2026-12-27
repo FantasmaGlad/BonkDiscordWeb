@@ -157,12 +157,27 @@ fn facts(site: &Site) -> String {
     format!("<dl class=\"facts\">{rows}</dl>")
 }
 
-fn invite(site: &Site) -> &'static str {
-    if site.bot.settings.invite.is_some() {
-        "<a class=\"button\" href=\"/join\">Join the server</a>"
-    } else {
-        ""
-    }
+fn buttons(site: &Site) -> String {
+    let settings = &site.bot.settings;
+    let join = settings.invite.as_ref().map(|_| "/join".to_owned());
+    let known = [
+        (
+            settings.install_link(),
+            "button second",
+            "Add to your server",
+        ),
+        (join, "button", "Join the server"),
+    ];
+    let shown: String = known
+        .into_iter()
+        .filter_map(|(address, class, label)| {
+            let address = escape(&address?);
+            Some(format!(
+                "<a class=\"{class}\" href=\"{address}\">{label}</a>"
+            ))
+        })
+        .collect();
+    format!("<div class=\"buttons\">{shown}</div>")
 }
 
 pub(crate) async fn page(State(site): Shared, Query(choice): Query<Choice>) -> Html<String> {
@@ -176,7 +191,7 @@ pub(crate) async fn page(State(site): Shared, Query(choice): Query<Choice>) -> H
     let body = format!(
         "<div class=\"bar\">{}{}</div>\n{}\n{}\n{}",
         parts(&site),
-        invite(&site),
+        buttons(&site),
         periods(period),
         chart::draw(&series, hour, period),
         facts(&site)

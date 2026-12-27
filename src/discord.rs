@@ -14,7 +14,7 @@ const SIZE: usize = 7;
 const SUMMARY: &str = "What the bot of Bonk answers on Discord. On a message, its menu Apps runs the commands, explains the codes and checks the hashes it holds.";
 
 pub(crate) fn commands(site: &Site) -> Vec<ChatCommand> {
-    listing(site.bot.simulator.machines(), &site.bot.knowledge.install)
+    listing(site.bot.simulator.machines(), &site.bot.knowledge.setup)
 }
 
 pub(crate) async fn page(State(site): Shared, Query(turn): Query<Turn>) -> Response {

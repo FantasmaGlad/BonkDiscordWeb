@@ -18,13 +18,24 @@
   color: var(--bad);
 }
 
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
 .button {
+  border: 1px solid var(--accent);
   padding: 0.4rem 0.9rem;
   border-radius: 8px;
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 650;
   text-decoration: none;
+}
+
+.button.second {
+  background: none;
+  color: var(--accent);
 }
 
 .facts {
