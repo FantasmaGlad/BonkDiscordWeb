@@ -13,7 +13,7 @@ use crate::{Shared, Site};
 
 const SIZE: usize = 8;
 const SUMMARY: &str =
-    "Outages of two minutes or more, found by the service itself, latest first. Times are in UTC.";
+    "Outages of two minutes or more, recorded by the service, latest first. Times are in UTC.";
 
 pub(crate) fn latest_first(site: &Site) -> Vec<Incident> {
     let mut incidents = site.bot.store.health().incidents().to_vec();
@@ -60,7 +60,11 @@ pub(crate) async fn page(State(site): Shared, Query(turn): Query<Turn>) -> Respo
         )
     };
     let title = format!("Incidents{}", pager.suffix());
-    Page::new(pager.path(), &title, SUMMARY, body)
-        .render(&site)
-        .into_response()
+    let page = Page::new(pager.path(), &title, &pager.summary(SUMMARY), body);
+    let page = if incidents.is_empty() {
+        page.unlisted()
+    } else {
+        page
+    };
+    page.render(&site).into_response()
 }

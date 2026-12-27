@@ -14,7 +14,7 @@ use crate::chart::{self, PERIODS, Period};
 use crate::page::{Page, escape};
 use crate::{Shared, Site};
 
-const SUMMARY: &str = "The Discord bot of Bonk runs its commands on simulated machines, checks images against the signed catalog and explains error codes.";
+const SUMMARY: &str = "The Bonk Discord bot runs Bonk commands on simulated machines, checks images against the signed catalog and explains error codes.";
 const MOST_USED: usize = 12;
 
 #[derive(Serialize)]
@@ -88,7 +88,7 @@ fn parts(site: &Site) -> String {
         let (class, state) = match site.works(component) {
             Some(true) => ("ok", "OK"),
             Some(false) => ("error", "ERROR"),
-            None => ("unknown", "Not checked yet"),
+            None => ("unknown", "Not checked"),
         };
         let title = Component::title(component.id());
         let _ = write!(
@@ -123,7 +123,7 @@ fn periods(current: Period) -> String {
 fn facts(site: &Site) -> String {
     let health = site.bot.store.health();
     let (minute, hour) = (moment::now() / 60, moment::hour_now());
-    let none = || "no data yet".to_owned();
+    let none = || "no data".to_owned();
     let answer = |percent| {
         let bound = health.latency(hour, percent);
         bound.map_or_else(none, |millis| format!("{millis} ms or less"))
@@ -142,11 +142,11 @@ fn facts(site: &Site) -> String {
             "Available, 30 days",
             health.availability(minute).map_or_else(none, hundredths),
         ),
-        ("Half of the answers, 24 h", answer(50)),
-        ("99 % of the answers, 24 h", answer(99)),
+        ("Median answer time, 24 h", answer(50)),
+        ("99th percentile, 24 h", answer(99)),
         ("Catalog published", published),
         (
-            "Images, broken links",
+            "Images, dead links",
             format!("{}, {}", catalog.images().len(), catalog.stale()),
         ),
     ];
@@ -209,7 +209,7 @@ pub(crate) async fn usage(State(site): Shared) -> Html<String> {
         .map(|(name, runs)| format!("<tr><td>{}</td><td>{runs}</td></tr>", escape(name)))
         .collect();
     let body = if rows.is_empty() {
-        "<p>No command yet.</p>".to_owned()
+        "<p>No command is counted.</p>".to_owned()
     } else {
         format!(
             "<table><thead><tr><th>Command</th><th>Uses, all time</th></tr></thead><tbody>{rows}</tbody></table>"
@@ -217,8 +217,13 @@ pub(crate) async fn usage(State(site): Shared) -> Html<String> {
     };
     let since = usage.since().map_or_else(moment::now, |hour| hour * 3600);
     let summary = format!(
-        "{} commands since {}, counted without their authors. The most used come first.",
+        "{} {} since {}, counted without their authors. The most used come first.",
         grouped(usage.all_time()),
+        if usage.all_time() == 1 {
+            "command"
+        } else {
+            "commands"
+        },
         moment::day(since)
     );
     Page::new("/usage", "Usage", &summary, body).render(&site)
@@ -246,8 +251,7 @@ pub(crate) async fn versions(State(site): Shared) -> Html<String> {
         })
         .collect();
     let body = format!("<dl class=\"facts wide\">{rows}</dl>");
-    let summary =
-        "What runs now: the bot, the Bonk program it simulates and the signed catalog it reads.";
+    let summary = "The running bot, the Bonk program it simulates and the signed catalog it reads.";
     Page::new("/versions", "Versions", summary, body).render(&site)
 }
 

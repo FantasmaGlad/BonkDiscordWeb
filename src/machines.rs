@@ -9,8 +9,7 @@ use crate::commands::play;
 use crate::missing::missing;
 use crate::page::{Page, escape};
 
-const SUMMARY: &str =
-    "The computers the bot plays the commands of Bonk on. Nothing real is read or written.";
+const SUMMARY: &str = "The simulated computers that run the commands sent to the bot. No real disk is read or written.";
 
 pub(crate) async fn index(State(site): Shared) -> Html<String> {
     let rows: String = site
@@ -47,7 +46,10 @@ pub(crate) async fn one(State(site): Shared, Path(id): Path<String>) -> Response
         return missing(&site);
     };
     let body = play(&site, &machine.id, "bonk list --all").await;
-    let summary = format!("A simulated machine of the Bonk bot: {}.", machine.summary);
+    let summary = format!(
+        "A simulated machine of the Bonk Discord bot: {}.",
+        machine.summary
+    );
     let page = Page::new(format!("/machines/{id}"), &machine.title, &summary, body);
     page.under("/machines", "Simulated machines")
         .render(&site)

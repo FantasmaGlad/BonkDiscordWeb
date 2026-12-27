@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
 use axum::Json;
+use axum::extract::rejection::QueryRejection;
 use axum::extract::{Path, Query, Request, State};
 use axum::http::{StatusCode, header};
 use axum::middleware::Next;
@@ -120,7 +121,16 @@ fn describe(image: &Image) -> Value {
     })
 }
 
-pub(crate) async fn images(State(site): Shared, Query(asked): Query<Images>) -> Response {
+pub(crate) async fn images(
+    State(site): Shared,
+    asked: Result<Query<Images>, QueryRejection>,
+) -> Response {
+    let Ok(Query(asked)) = asked else {
+        return refuse(
+            StatusCode::BAD_REQUEST,
+            "a parameter is unknown or not readable",
+        );
+    };
     if asked.text.chars().count() > LONGEST_TEXT {
         return refuse(StatusCode::BAD_REQUEST, "text: 100 characters at most");
     }
@@ -172,7 +182,13 @@ pub(crate) async fn hash(State(site): Shared, Path(sha256): Path<String>) -> Res
     Json(answer).into_response()
 }
 
-pub(crate) async fn changes(State(site): Shared, Query(at): Query<At>) -> Response {
+pub(crate) async fn changes(
+    State(site): Shared,
+    at: Result<Query<At>, QueryRejection>,
+) -> Response {
+    let Ok(Query(at)) = at else {
+        return refuse(StatusCode::BAD_REQUEST, "page: a number is expected");
+    };
     let history = site.bot.knowledge.history();
     let page = at.page.unwrap_or(1);
     let pages = history.len().div_ceil(PUBLICATIONS).max(1);

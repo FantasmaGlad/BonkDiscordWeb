@@ -11,10 +11,15 @@ use crate::pager::{Pager, Turn};
 use crate::{Shared, Site};
 
 const SIZE: usize = 7;
-const SUMMARY: &str = "What the bot of Bonk answers on Discord. On a message, its menu Apps runs the commands, explains the codes and checks the hashes it holds.";
+const SUMMARY: &str = "The commands of the Bonk Discord bot. On a message, the menu Apps runs its commands, explains its error codes or checks its hashes.";
 
 pub(crate) fn commands(site: &Site) -> Vec<ChatCommand> {
-    listing(site.bot.simulator.machines(), &site.bot.knowledge.setup)
+    let bot = &site.bot;
+    listing(
+        bot.simulator.machines(),
+        &bot.knowledge.setup,
+        &bot.settings,
+    )
 }
 
 pub(crate) async fn page(State(site): Shared, Query(turn): Query<Turn>) -> Response {
@@ -40,8 +45,8 @@ pub(crate) async fn page(State(site): Shared, Query(turn): Query<Turn>) -> Respo
         })
         .collect();
     let body = format!("<ul class=\"rows\">{rows}</ul>{}", pager.links());
-    let title = format!("Commands of the bot{}", pager.suffix());
-    Page::new(pager.path(), &title, SUMMARY, body)
+    let title = format!("Bot commands{}", pager.suffix());
+    Page::new(pager.path(), &title, &pager.summary(SUMMARY), body)
         .render(&site)
         .into_response()
 }

@@ -25,10 +25,10 @@ pub(crate) const SECTIONS: [(&str, &[Link]); 4] = [
     (
         "Reference",
         &[
-            ("/cli", "Commands of Bonk"),
+            ("/cli", "Bonk commands"),
             ("/errors", "Error codes"),
             ("/machines", "Simulated machines"),
-            ("/discord", "Commands of the bot"),
+            ("/discord", "Bot commands"),
             ("/catalog", "Catalog changes"),
         ],
     ),
@@ -54,7 +54,7 @@ pub(crate) const SECTIONS: [(&str, &[Link]); 4] = [
 ];
 
 pub(crate) const SHORT: [Link; 4] = [
-    ("/discord", "Discord"),
+    ("/discord", "Bot commands"),
     ("/terms", "Terms"),
     ("/privacy", "Privacy"),
     ("/map", "All pages"),

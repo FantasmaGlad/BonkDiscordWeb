@@ -33,6 +33,25 @@ pub(crate) fn escape(text: &str) -> String {
     safe
 }
 
+pub(crate) fn marked(text: &str) -> String {
+    let parts: Vec<&str> = text.split('`').collect();
+    if parts.len().is_multiple_of(2) {
+        return escape(text);
+    }
+    let shown = parts.iter().enumerate().map(|(at, part)| {
+        if at % 2 == 1 {
+            format!("<code>{}</code>", escape(part))
+        } else {
+            escape(part)
+        }
+    });
+    shown.collect()
+}
+
+pub(crate) fn unmarked(text: &str) -> String {
+    text.replace('`', "")
+}
+
 impl Page {
     pub(crate) fn new(path: impl Into<String>, title: &str, summary: &str, body: String) -> Self {
         Self {
@@ -59,7 +78,7 @@ impl Page {
         if self.path == "/" {
             NAME.to_owned()
         } else {
-            format!("{} | {NAME}", self.title)
+            format!("{} | {NAME}", unmarked(&self.title))
         }
     }
 
@@ -71,7 +90,7 @@ impl Page {
                 .map(|(at, name)| (format!("{root}{at}"), name.to_owned())),
         );
         if self.path != "/" {
-            trail.push((address.clone(), self.title.clone()));
+            trail.push((address.clone(), unmarked(&self.title)));
         }
         let trail: Vec<Value> = trail
             .into_iter()
@@ -81,8 +100,8 @@ impl Page {
             })
             .collect();
         json!({"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "@id": address, "url": address, "name": self.title,
-             "description": self.summary, "inLanguage": "en",
+            {"@type": "WebPage", "@id": address, "url": address, "name": unmarked(&self.title),
+             "description": unmarked(&self.summary), "inLanguage": "en",
              "isPartOf": {"@type": "WebSite", "@id": format!("{root}/#site"), "name": NAME, "url": format!("{root}/"),
                 "publisher": {"@type": "Organization", "name": "Bonk", "url": "https://bonk-os.app/", "logo": "https://bonk-os.app/logo.png"}},
              "about": {"@type": "SoftwareApplication", "name": "Bonk", "url": "https://bonk-os.app/",
@@ -93,7 +112,7 @@ impl Page {
 
     fn head(&self, site: &Site) -> String {
         let root = &site.bot.settings.site;
-        let (title, summary) = (escape(&self.heading()), escape(&self.summary));
+        let (title, summary) = (escape(&self.heading()), escape(&unmarked(&self.summary)));
         let address = escape(&format!("{root}{}", self.path));
         let robots = if self.listed && site.indexed {
             "index, follow, max-snippet:-1, max-image-preview:large"
@@ -167,8 +186,8 @@ impl Page {
 "#,
             head = self.head(site),
             main = items(&MAIN, current),
-            title = escape(&self.title),
-            summary = escape(&self.summary),
+            title = marked(&self.title),
+            summary = marked(&self.summary),
             body = self.body,
             short = items(&SHORT, current),
         ))
@@ -185,6 +204,15 @@ mod tests {
             escape(r#"<a b="c">'&"#),
             "&lt;a b=&quot;c&quot;&gt;&#39;&amp;"
         );
+    }
+
+    #[test]
+    fn a_command_in_a_text_is_shown_as_code() {
+        assert_eq!(
+            marked("run `a <b>` now"),
+            "run <code>a &lt;b&gt;</code> now"
+        );
+        assert_eq!(marked("one ` alone"), "one ` alone");
     }
 
     #[test]

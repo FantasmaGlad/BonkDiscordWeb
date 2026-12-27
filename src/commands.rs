@@ -9,7 +9,7 @@ use bot_knowledge::{Example, Page as Reference};
 use bot_simulation::{COMMANDS, Script, SimulatorError};
 
 use crate::missing::missing;
-use crate::page::{Page, escape};
+use crate::page::{Page, escape, unmarked};
 use crate::pager::{Pager, Turn};
 use crate::{Shared, Site};
 
@@ -45,7 +45,7 @@ pub(crate) async fn index(State(site): Shared, Query(turn): Query<Turn>) -> Resp
             format!(
                 "<li><a href=\"/cli/{}\" title=\"{}\"><code>{}</code></a></li>",
                 slug(&page.command),
-                escape(&page.summary),
+                escape(&unmarked(&page.summary)),
                 escape(&page.command)
             )
         })
@@ -56,16 +56,16 @@ pub(crate) async fn index(State(site): Shared, Query(turn): Query<Turn>) -> Resp
         .map(|rule| rule.name)
         .collect();
     let body = format!(
-        "<ul class=\"tiles\">{links}</ul>{}<p class=\"note\">Not simulated: {}.</p>",
+        "<ul class=\"tiles\">{links}</ul>{}<p class=\"note\">Refused by the bot: {}.</p>",
         pager.links(),
         refused.join(", ")
     );
     let summary = format!(
-        "Each command of Bonk {}, with its real output and exit code on a simulated machine.",
+        "The commands of Bonk {}. Those with an example show its output and exit code on a simulated machine.",
         site.bot.knowledge.version
     );
-    let title = format!("Commands of Bonk{}", pager.suffix());
-    Page::new(pager.path(), &title, &summary, body)
+    let title = format!("Bonk commands{}", pager.suffix());
+    Page::new(pager.path(), &title, &pager.summary(&summary), body)
         .render(&site)
         .into_response()
 }
@@ -79,12 +79,12 @@ pub(crate) async fn play(site: &Site, machine: &str, run: &str) -> String {
         Ok(outcome) => outcome,
         Err(SimulatorError::TimedOut(outcome)) => Arc::new(*outcome),
         Err(error) => {
-            tracing::error!(%error, machine, run, "an example does not play");
+            tracing::error!(%error, machine, run, "an example does not run");
             return "<p>The simulation does not answer. Try again in a moment.</p>".to_owned();
         }
     };
     format!(
-        "<pre tabindex=\"0\">{}</pre><p class=\"note\">{} Played on the simulated machine <a href=\"/machines/{machine}\">{machine}</a>.</p>",
+        "<pre tabindex=\"0\">{}</pre><p class=\"note\">{} Run on the simulated machine <a href=\"/machines/{machine}\">{machine}</a>.</p>",
         escape(outcome.transcript().trim_end()),
         outcome.end()
     )
@@ -106,17 +106,16 @@ pub(crate) async fn one(State(site): Shared, Path(name): Path<String>) -> Respon
     let example = site.bot.knowledge.examples.of(&page.command);
     let played = match example {
         Some(Example { machine, run, .. }) => play(&site, machine, run).await,
-        None => {
-            "<p>Not played here: it reads or writes a real disk, or prints a file.</p>".to_owned()
-        }
+        None => "<p>This page has no example.</p>".to_owned(),
     };
     let body = format!(
-        "<p><code>{}</code></p>{played}<p class=\"note\">Every option: <a href=\"{REFERENCE}\">commands of Bonk</a>. On Discord: <code>/run</code>.</p>",
+        "<p><code>{}</code></p>{played}<p class=\"note\">Every option: <a href=\"{REFERENCE}\">command reference on bonk-os.app</a>. On Discord: <code>/run</code>.</p>",
         escape(usage(&page.help))
     );
     let title = format!("bonk {}", page.command);
-    let shown = Page::new(format!("/cli/{name}"), &title, &page.summary, body)
-        .under("/cli", "Commands of Bonk");
+    let summary = format!("`{title}`: {}", page.summary);
+    let shown =
+        Page::new(format!("/cli/{name}"), &title, &summary, body).under("/cli", "Bonk commands");
     let shown = if example.is_some() {
         shown
     } else {

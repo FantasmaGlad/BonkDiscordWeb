@@ -24,7 +24,8 @@ struct Entry {
 
 fn feed(site: &Site, name: &str, path: &str, page: &str, entries: &[Entry]) -> impl IntoResponse {
     let root = &site.bot.settings.site;
-    let updated = entries.first().map_or(0, |entry| entry.updated);
+    let started = moment::now().saturating_sub(site.started.elapsed().as_secs());
+    let updated = entries.first().map_or(started, |entry| entry.updated);
     let mut feed = format!(
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">\n<id>{root}{path}</id>\n<title>{name}</title>\n<updated>{}</updated>\n<author><name>Bonk</name></author>\n<link rel=\"self\" href=\"{root}{path}\"/>\n<link href=\"{root}{page}\"/>\n",
         moment::iso(updated)
@@ -90,7 +91,7 @@ pub(crate) async fn incidents(State(site): Shared) -> impl IntoResponse {
         .collect();
     feed(
         &site,
-        "Bonk on Discord incidents",
+        "Bonk on Discord, incidents",
         "/incidents.atom",
         "/incidents",
         &entries,

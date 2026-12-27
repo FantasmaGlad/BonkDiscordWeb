@@ -32,7 +32,8 @@ fn addresses(site: &Site) -> Vec<(String, Option<u64>)> {
     let own = known
         .map(|(address, _)| *address)
         .filter(|a| a.starts_with('/'))
-        .filter(|a| *a != "/join" || site.bot.settings.invite.is_some());
+        .filter(|a| *a != "/join" || site.bot.settings.invite.is_some())
+        .filter(|a| *a != "/incidents" || !site.bot.store.health().incidents().is_empty());
     let mut addresses: Vec<(String, Option<u64>)> =
         own.map(|address| (address.to_owned(), None)).collect();
     let knowledge = &site.bot.knowledge;
@@ -82,6 +83,6 @@ pub(crate) async fn map(State(site): Shared) -> Html<String> {
         })
         .collect();
     let body = format!("<div class=\"columns map\">{columns}</div>");
-    let summary = "Every section of this site, and the other sites of Bonk.";
+    let summary = "The sections of this site, and the other Bonk sites.";
     Page::new("/map", "All pages", summary, body).render(&site)
 }

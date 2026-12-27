@@ -15,7 +15,7 @@ use crate::pager::{Pager, Turn};
 
 const PUBLICATIONS: usize = 8;
 const CHANGES: usize = 5;
-const SUMMARY: &str = "Each publication of the signed Bonk catalog that changed something: new versions, links, hashes and systems, latest first.";
+const SUMMARY: &str = "The publications of the signed Bonk catalog that changed a version, a link, a hash or a system, latest first.";
 
 pub(crate) fn heading(kind: ChangeKind) -> &'static str {
     let mut known = ChangeKind::ALL.iter();
@@ -55,12 +55,12 @@ pub(crate) async fn list(State(site): Shared, Query(turn): Query<Turn>) -> Respo
         })
         .collect();
     let body = if rows.is_empty() {
-        "<p>No change since this service follows the catalog. The images are on <a href=\"https://bonk-os.app/images/\">bonk-os.app</a>.</p>".to_owned()
+        "<p>No change is recorded. The images are on <a href=\"https://bonk-os.app/images/\">bonk-os.app</a>.</p>".to_owned()
     } else {
         format!("<ul class=\"rows\">{rows}</ul>{}", pager.links())
     };
     let title = format!("Catalog changes{}", pager.suffix());
-    Page::new(pager.path(), &title, SUMMARY, body)
+    Page::new(pager.path(), &title, &pager.summary(SUMMARY), body)
         .render(&site)
         .into_response()
 }
@@ -106,7 +106,12 @@ pub(crate) async fn one(
     let rows: String = pager.cut(changes).iter().map(row).collect();
     let body = format!("<ul class=\"rows\">{rows}</ul>{}", pager.links());
     let title = format!("Catalog of {}{}", moment::stamp(sequence), pager.suffix());
-    let page = Page::new(pager.path(), &title, &outline(publication), body);
+    let page = Page::new(
+        pager.path(),
+        &title,
+        &pager.summary(&format!("{}.", outline(publication))),
+        body,
+    );
     page.under("/catalog", "Catalog changes")
         .render(&site)
         .into_response()

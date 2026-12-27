@@ -6,12 +6,13 @@ use axum::response::{IntoResponse, Response};
 
 use crate::Shared;
 use crate::missing::missing;
-use crate::page::{Page, escape};
+use crate::page::{Page, escape, marked};
 use crate::pager::{Pager, Turn};
 
 const SIZE: usize = 10;
 const MANY_CAUSES: usize = 4;
-const SUMMARY: &str = "Every error code of Bonk, with its causes, its exit code and what to do.";
+const SUMMARY: &str =
+    "The error codes of Bonk, with their causes, their exit codes and what to do.";
 
 pub(crate) async fn index(State(site): Shared, Query(turn): Query<Turn>) -> Response {
     let codes = site.bot.knowledge.codes.all();
@@ -25,13 +26,13 @@ pub(crate) async fn index(State(site): Shared, Query(turn): Query<Turn>) -> Resp
             format!(
                 "<li><a href=\"/errors/{0}\"><code>{0}</code> {1}</a></li>",
                 escape(&code.code),
-                escape(&code.title)
+                marked(&code.title)
             )
         })
         .collect();
     let body = format!("<ul class=\"rows\">{rows}</ul>{}", pager.links());
     let title = format!("Error codes{}", pager.suffix());
-    Page::new(pager.path(), &title, SUMMARY, body)
+    Page::new(pager.path(), &title, &pager.summary(SUMMARY), body)
         .render(&site)
         .into_response()
 }
@@ -44,12 +45,12 @@ pub(crate) async fn one(State(site): Shared, Path(name): Path<String>) -> Respon
     let causes: String = code
         .causes
         .iter()
-        .map(|cause| format!("<li>{}</li>", escape(cause)))
+        .map(|cause| format!("<li>{}</li>", marked(cause)))
         .collect();
-    let remedy = escape(&code.remedy).replace('`', "");
+    let remedy = marked(&code.remedy);
     let advice = if code.causes.len() > MANY_CAUSES {
         format!(
-            "<div class=\"parts-of-text\"><details name=\"part\" open><summary>What to do</summary><p>{remedy}</p></details><details name=\"part\"><summary>Likely causes</summary><ul class=\"points\">{causes}</ul></details></div>"
+            "<h2 class=\"hidden\">Causes and remedy</h2><div class=\"parts-of-text\"><details name=\"part\" open><summary>What to do</summary><p>{remedy}</p></details><details name=\"part\"><summary>Likely causes</summary><ul class=\"points\">{causes}</ul></details></div>"
         )
     } else {
         format!(
@@ -63,9 +64,8 @@ pub(crate) async fn one(State(site): Shared, Path(name): Path<String>) -> Respon
     );
     let title = format!("{}: {}", code.code, code.title);
     let summary = format!(
-        "Error {} of Bonk: {}.",
-        code.code,
-        code.title.to_lowercase()
+        "Bonk error {}, exit code {}: {}.",
+        code.code, code.exit_code, code.title
     );
     let page = Page::new(format!("/errors/{name}"), &title, &summary, body);
     page.under("/errors", "Error codes")

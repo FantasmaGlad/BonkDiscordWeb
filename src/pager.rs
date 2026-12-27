@@ -46,6 +46,14 @@ impl Pager {
         }
     }
 
+    pub(crate) fn summary(&self, of_all: &str) -> String {
+        if self.number == 1 {
+            of_all.to_owned()
+        } else {
+            format!("{of_all} Page {} of {}.", self.number, self.pages)
+        }
+    }
+
     fn address(&self, number: usize) -> String {
         if number == 1 {
             self.base.clone()
@@ -87,6 +95,7 @@ mod tests {
         let last = at(Some(3)).ok_or("no page")?;
         assert_eq!(last.cut(&items), [6]);
         assert!(last.links().contains("/x?page=2") && last.links().contains("<span>Next</span>"));
+        assert_eq!(last.summary("All."), "All. Page 3 of 3.");
         assert_eq!(at(None).ok_or("no page")?.path(), "/x");
         assert!(at(Some(4)).is_none() && at(Some(0)).is_none());
         assert!(Pager::new("/x", &Turn::default(), 0, 3).is_some());
