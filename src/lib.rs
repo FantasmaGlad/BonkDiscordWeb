@@ -22,24 +22,24 @@ mod pager;
 mod publications;
 mod seo;
 mod status;
+mod visitors;
 
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 use axum::Router;
 use axum::extract::{DefaultBodyLimit, State};
 use axum::http::{HeaderName, HeaderValue, header};
-use axum::middleware::{from_fn_with_state, map_response_with_state};
+use axum::middleware::{from_fn, from_fn_with_state, map_response_with_state};
 use axum::response::Response;
 use axum::routing::{get, post};
 use bot_chat::{Bot, Limiter};
 
 pub use interactions::{PublicKey, PublicKeyError};
+pub use visitors::visitors;
 
 const MAX_BODY: usize = 4 << 20;
 const POLICY: &str = "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
-const VISITOR_BURST: u32 = 60;
-const VISITOR_REFILL: Duration = Duration::from_secs(1);
 
 pub(crate) type Shared = State<Arc<Site>>;
 
@@ -58,11 +58,6 @@ pub struct Site {
     pub version: &'static str,
     pub hashes: Hashes,
     pub visitors: Limiter,
-}
-
-#[must_use]
-pub fn visitors() -> Limiter {
-    Limiter::new(VISITOR_BURST, VISITOR_REFILL)
 }
 
 fn pages() -> Router<Arc<Site>> {
@@ -102,7 +97,7 @@ fn files() -> Router<Arc<Site>> {
         .route("/incidents.atom", get(feeds::incidents))
 }
 
-fn data(site: &Arc<Site>) -> Router<Arc<Site>> {
+fn data() -> Router<Arc<Site>> {
     Router::new()
         .route("/api", get(api::status))
         .route("/api/cli", get(api::cli))
@@ -110,14 +105,14 @@ fn data(site: &Arc<Site>) -> Router<Arc<Site>> {
         .route("/api/hash/{sha256}", get(api::hash))
         .route("/api/changes", get(api::changes))
         .route("/api/incidents", get(api::incidents))
-        .route_layer(from_fn_with_state(Arc::clone(site), api::limit))
+        .route_layer(from_fn(api::open))
 }
 
 pub fn router(site: Arc<Site>) -> Router {
+    let limit = from_fn_with_state(Arc::clone(&site), visitors::limit);
     Router::new()
-        .merge(pages())
+        .merge(pages().merge(data()).route_layer(limit))
         .merge(files())
-        .merge(data(&site))
         .route("/ping", get(status::ping))
         .route("/interactions", post(interactions::receive))
         .route("/github", post(github::receive))

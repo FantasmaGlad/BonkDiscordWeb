@@ -1,13 +1,9 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
-use std::hash::{DefaultHasher, Hash, Hasher};
-use std::net::IpAddr;
-use std::time::Instant;
-
 use axum::Json;
 use axum::extract::{Path, Query, Request, State};
-use axum::http::{HeaderMap, StatusCode, header};
+use axum::http::{StatusCode, header};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use bot_catalog::{Image, Query as Filter, Sum, Verdict};
@@ -21,6 +17,7 @@ use crate::{Shared, discord};
 
 const PAGE: usize = 50;
 const PUBLICATIONS: usize = 10;
+const LONGEST_TEXT: usize = 100;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -45,44 +42,17 @@ pub(crate) struct At {
     page: Option<usize>,
 }
 
-fn visitor(headers: &HeaderMap) -> u64 {
-    let address = headers
-        .get("cf-connecting-ip")
-        .and_then(|value| value.to_str().ok());
-    let address = address.and_then(|text| text.parse::<IpAddr>().ok());
-    let mut hasher = DefaultHasher::new();
-    address.hash(&mut hasher);
-    hasher.finish()
-}
-
-pub(crate) async fn limit(State(site): Shared, request: Request, next: Next) -> Response {
-    match site
-        .visitors
-        .admit(visitor(request.headers()), Instant::now())
-    {
-        Ok(()) => {
-            let mut response = next.run(request).await;
-            let headers = response.headers_mut();
-            headers
-                .entry(header::CACHE_CONTROL)
-                .or_insert(header::HeaderValue::from_static("public, max-age=60"));
-            headers.insert(
-                header::ACCESS_CONTROL_ALLOW_ORIGIN,
-                header::HeaderValue::from_static("*"),
-            );
-            response
-        }
-        Err(wait) => {
-            let seconds = (wait.as_secs() + 1).to_string();
-            let error = Json(json!({"error": "too many requests"}));
-            (
-                StatusCode::TOO_MANY_REQUESTS,
-                [(header::RETRY_AFTER, seconds)],
-                error,
-            )
-                .into_response()
-        }
-    }
+pub(crate) async fn open(request: Request, next: Next) -> Response {
+    let mut response = next.run(request).await;
+    let headers = response.headers_mut();
+    headers
+        .entry(header::CACHE_CONTROL)
+        .or_insert(header::HeaderValue::from_static("public, max-age=60"));
+    headers.insert(
+        header::ACCESS_CONTROL_ALLOW_ORIGIN,
+        header::HeaderValue::from_static("*"),
+    );
+    response
 }
 
 fn refuse(code: StatusCode, why: &str) -> Response {
@@ -151,6 +121,9 @@ fn describe(image: &Image) -> Value {
 }
 
 pub(crate) async fn images(State(site): Shared, Query(asked): Query<Images>) -> Response {
+    if asked.text.chars().count() > LONGEST_TEXT {
+        return refuse(StatusCode::BAD_REQUEST, "text: 100 characters at most");
+    }
     let catalog = site.bot.knowledge.catalog();
     let filter = Filter {
         system: asked.system,
@@ -187,14 +160,15 @@ pub(crate) async fn hash(State(site): Shared, Path(sha256): Path<String>) -> Res
         sha256: sha256.to_ascii_lowercase(),
         name: None,
     };
-    let verdict = match catalog.verify(&sum, &site.bot.knowledge.history()) {
+    let verdict = match catalog.verify(&sum, &site.bot.knowledge.history(), moment::now()) {
         Verdict::Official(image) => json!({"verdict": "official", "image": describe(image)}),
+        Verdict::Expired(image) => json!({"verdict": "expired", "image": describe(image)}),
         Verdict::Former { title, sequence } => {
             json!({"verdict": "former", "title": title, "replaced_in": sequence})
         }
         Verdict::Different(_) | Verdict::Unknown => json!({"verdict": "unknown"}),
     };
-    let answer = json!({"schema_version": 1, "sequence": catalog.sequence(), "sha256": sum.sha256, "result": verdict});
+    let answer = json!({"schema_version": 1, "sequence": catalog.sequence(), "expires": catalog.expires(), "sha256": sum.sha256, "result": verdict});
     Json(answer).into_response()
 }
 

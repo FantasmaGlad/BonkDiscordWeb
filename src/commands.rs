@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
-use std::fmt::Write as _;
+use std::sync::Arc;
 
 use axum::extract::{Path, Query, State};
 use axum::response::{IntoResponse, Response};
 use bot_knowledge::{Example, Page as Reference};
-use bot_simulation::{COMMANDS, Script};
+use bot_simulation::{COMMANDS, Script, SimulatorError};
 
 use crate::missing::missing;
 use crate::page::{Page, escape};
@@ -75,25 +75,19 @@ pub(crate) async fn play(site: &Site, machine: &str, run: &str) -> String {
         Ok(script) => script,
         Err(refusal) => return format!("<p>{}</p>", escape(&refusal.to_string())),
     };
-    match site.bot.simulator.run(Some(machine), &script).await {
-        Ok(outcome) => {
-            let mut shown = String::new();
-            let mut code = None;
-            for (line, step) in &outcome.steps {
-                let _ = writeln!(shown, "$ {line}\n{}", step.output.trim_end());
-                code = step.code;
-            }
-            let end = code.map_or_else(String::new, |code| format!("Exit code {code}. "));
-            format!(
-                "<pre tabindex=\"0\">{}</pre><p class=\"note\">{end}Played on the simulated machine <a href=\"/machines/{machine}\">{machine}</a>.</p>",
-                escape(shown.trim_end())
-            )
-        }
+    let outcome = match site.bot.simulator.run(machine, &script).await {
+        Ok(outcome) => outcome,
+        Err(SimulatorError::TimedOut(outcome)) => Arc::new(*outcome),
         Err(error) => {
             tracing::error!(%error, machine, run, "an example does not play");
-            "<p>The simulation does not answer. Try again in a moment.</p>".to_owned()
+            return "<p>The simulation does not answer. Try again in a moment.</p>".to_owned();
         }
-    }
+    };
+    format!(
+        "<pre tabindex=\"0\">{}</pre><p class=\"note\">{} Played on the simulated machine <a href=\"/machines/{machine}\">{machine}</a>.</p>",
+        escape(outcome.transcript().trim_end()),
+        outcome.end()
+    )
 }
 
 fn usage(help: &str) -> &str {
