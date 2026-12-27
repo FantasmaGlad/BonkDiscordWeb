@@ -7,6 +7,7 @@ use axum::extract::{Path, Query, State};
 use axum::response::{IntoResponse, Response};
 use bot_catalog::{Change, ChangeKind, Publication};
 use bot_core::moment;
+use bot_text::Language;
 
 use crate::Shared;
 use crate::missing::missing;
@@ -18,10 +19,7 @@ const CHANGES: usize = 5;
 const SUMMARY: &str = "The publications of the signed Bonk catalog that changed a version, a link, a hash or a system, latest first.";
 
 pub(crate) fn heading(kind: ChangeKind) -> &'static str {
-    let mut known = ChangeKind::ALL.iter();
-    known
-        .find(|(found, _)| *found == kind)
-        .map_or("Changes", |(_, heading)| heading)
+    Language::English.text(&format!("change.{}", kind.id()))
 }
 
 pub(crate) fn outline(publication: &Publication) -> String {

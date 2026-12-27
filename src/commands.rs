@@ -7,6 +7,7 @@ use axum::extract::{Path, Query, State};
 use axum::response::{IntoResponse, Response};
 use bot_knowledge::{Example, Page as Reference};
 use bot_simulation::{COMMANDS, Script, SimulatorError};
+use bot_text::Language;
 
 use crate::missing::missing;
 use crate::page::{Page, escape, unmarked};
@@ -86,7 +87,7 @@ pub(crate) async fn play(site: &Site, machine: &str, run: &str) -> String {
     format!(
         "<pre tabindex=\"0\">{}</pre><p class=\"note\">{} Run on the simulated machine <a href=\"/machines/{machine}\">{machine}</a>.</p>",
         escape(outcome.transcript().trim_end()),
-        outcome.end()
+        bot_chat::ending(&outcome, Language::English)
     )
 }
 
