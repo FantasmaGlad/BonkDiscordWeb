@@ -31,7 +31,8 @@ fn addresses(site: &Site) -> Vec<(String, Option<u64>)> {
     let known = SECTIONS.iter().flat_map(|(_, links)| links.iter());
     let own = known
         .map(|(address, _)| *address)
-        .filter(|a| a.starts_with('/'));
+        .filter(|a| a.starts_with('/'))
+        .filter(|a| *a != "/join" || site.bot.settings.invite.is_some());
     let mut addresses: Vec<(String, Option<u64>)> =
         own.map(|address| (address.to_owned(), None)).collect();
     let knowledge = &site.bot.knowledge;

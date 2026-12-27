@@ -11,6 +11,7 @@ mod feeds;
 mod github;
 mod incidents;
 mod interactions;
+mod join;
 mod legal;
 mod links;
 mod machines;
@@ -81,6 +82,7 @@ fn pages() -> Router<Arc<Site>> {
         .route("/developers", get(legal::developers))
         .route("/terms", get(legal::terms))
         .route("/privacy", get(legal::privacy))
+        .route("/join", get(join::page))
         .route("/map", get(seo::map))
 }
 

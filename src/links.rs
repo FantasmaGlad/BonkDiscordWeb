@@ -19,6 +19,7 @@ pub(crate) const SECTIONS: [(&str, &[Link]); 4] = [
             ("/usage", "Usage"),
             ("/incidents", "Incidents"),
             ("/versions", "Versions"),
+            ("/join", "Join the server"),
         ],
     ),
     (

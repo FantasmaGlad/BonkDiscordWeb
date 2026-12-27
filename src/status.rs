@@ -142,14 +142,12 @@ fn facts(site: &Site) -> String {
     format!("<dl class=\"facts\">{rows}</dl>")
 }
 
-fn invite(site: &Site) -> String {
-    let invite = site.bot.settings.invite.as_deref();
-    invite.map_or_else(String::new, |address| {
-        format!(
-            "<a class=\"button\" href=\"{}\">Join the server</a>",
-            escape(address)
-        )
-    })
+fn invite(site: &Site) -> &'static str {
+    if site.bot.settings.invite.is_some() {
+        "<a class=\"button\" href=\"/join\">Join the server</a>"
+    } else {
+        ""
+    }
 }
 
 pub(crate) async fn page(State(site): Shared, Query(choice): Query<Choice>) -> Html<String> {
