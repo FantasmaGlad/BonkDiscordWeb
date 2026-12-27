@@ -4,7 +4,7 @@
 use std::fmt::Write as _;
 
 use axum::extract::State;
-use axum::http::header;
+use axum::http::{HeaderName, header};
 use axum::response::{Html, IntoResponse};
 use bot_chat::moment;
 
@@ -13,15 +13,18 @@ use crate::links::{SECTIONS, items};
 use crate::page::Page;
 use crate::{Shared, Site};
 
-pub(crate) async fn robots(State(site): Shared) -> String {
-    if site.indexed {
+const HOUR: (HeaderName, &str) = (header::CACHE_CONTROL, "public, max-age=3600");
+
+pub(crate) async fn robots(State(site): Shared) -> impl IntoResponse {
+    let rules = if site.indexed {
         let root = &site.bot.settings.site;
         format!(
             "User-agent: *\nAllow: /\nDisallow: /interactions\nDisallow: /github\n\nSitemap: {root}/sitemap.xml\n"
         )
     } else {
         "User-agent: *\nDisallow: /\n".to_owned()
-    }
+    };
+    ([HOUR], rules)
 }
 
 fn addresses(site: &Site) -> Vec<(String, Option<u64>)> {
@@ -59,7 +62,10 @@ pub(crate) async fn sitemap(State(site): Shared) -> impl IntoResponse {
     }
     list.push_str("</urlset>\n");
     (
-        [(header::CONTENT_TYPE, "application/xml; charset=utf-8")],
+        [
+            (header::CONTENT_TYPE, "application/xml; charset=utf-8"),
+            HOUR,
+        ],
         list,
     )
 }
