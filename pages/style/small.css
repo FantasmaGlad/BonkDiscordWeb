@@ -76,6 +76,11 @@
   details p {
     padding-bottom: 0.25rem;
   }
+
+  .addresses {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
 }
 
 @media (max-width: 22rem) {

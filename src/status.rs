@@ -63,6 +63,18 @@ pub(crate) fn hundredths(value: u64) -> String {
     format!("{}.{:02} %", value / 100, value % 100)
 }
 
+pub(crate) fn grouped(value: u64) -> String {
+    let digits = value.to_string();
+    let mut shown = String::new();
+    for (at, digit) in digits.chars().enumerate() {
+        if at > 0 && (digits.len() - at).is_multiple_of(3) {
+            shown.push(',');
+        }
+        shown.push(digit);
+    }
+    shown
+}
+
 fn chosen(choice: &Choice) -> Period {
     let mut known = PERIODS.into_iter();
     known
@@ -123,6 +135,10 @@ fn facts(site: &Site) -> String {
     };
     let rows = [
         (
+            "Commands, all time",
+            grouped(site.bot.store.usage().all_time()),
+        ),
+        (
             "Available, 30 days",
             health.availability(minute).map_or_else(none, hundredths),
         ),
@@ -133,7 +149,6 @@ fn facts(site: &Site) -> String {
             "Images, broken links",
             format!("{}, {}", catalog.images().len(), catalog.stale()),
         ),
-        ("Simulated Bonk", site.bot.knowledge.version.clone()),
     ];
     let rows: String = rows
         .iter()
@@ -171,7 +186,7 @@ pub(crate) async fn page(State(site): Shared, Query(choice): Query<Choice>) -> H
 
 pub(crate) async fn usage(State(site): Shared) -> Html<String> {
     let usage = site.bot.store.usage();
-    let mut commands: Vec<(&String, &u64)> = usage.commands().iter().collect();
+    let mut commands: Vec<(&String, &u64)> = usage.totals().iter().collect();
     commands.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
     let rows: String = commands
         .into_iter()
@@ -182,12 +197,16 @@ pub(crate) async fn usage(State(site): Shared) -> Html<String> {
         "<p>No command yet.</p>".to_owned()
     } else {
         format!(
-            "<table><thead><tr><th>Command</th><th>Uses in 90 days</th></tr></thead><tbody>{rows}</tbody></table>"
+            "<table><thead><tr><th>Command</th><th>Uses, all time</th></tr></thead><tbody>{rows}</tbody></table>"
         )
     };
-    let summary =
-        "The commands used most on the Discord server of Bonk, counted without their authors.";
-    Page::new("/usage", "Usage", summary, body).render(&site)
+    let since = usage.since().map_or_else(moment::now, |hour| hour * 3600);
+    let summary = format!(
+        "{} commands since {}, counted without their authors. The most used come first.",
+        grouped(usage.all_time()),
+        moment::day(since)
+    );
+    Page::new("/usage", "Usage", &summary, body).render(&site)
 }
 
 pub(crate) async fn versions(State(site): Shared) -> Html<String> {
@@ -215,4 +234,21 @@ pub(crate) async fn versions(State(site): Shared) -> Html<String> {
     let summary =
         "What runs now: the bot, the Bonk program it simulates and the signed catalog it reads.";
     Page::new("/versions", "Versions", summary, body).render(&site)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn thousands_are_grouped() {
+        for (value, shown) in [
+            (0, "0"),
+            (999, "999"),
+            (1000, "1,000"),
+            (1_234_567, "1,234,567"),
+        ] {
+            assert_eq!(grouped(value), shown);
+        }
+    }
 }

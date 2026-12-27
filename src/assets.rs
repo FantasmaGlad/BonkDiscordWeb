@@ -1,11 +1,8 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
-use axum::extract::State;
 use axum::http::{HeaderName, header};
 use axum::response::IntoResponse;
-
-use crate::Shared;
 
 type Headers = [(HeaderName, &'static str); 2];
 
@@ -45,16 +42,4 @@ pub(crate) async fn touch_icon() -> impl IntoResponse {
 pub(crate) async fn share() -> impl IntoResponse {
     let bytes = include_bytes!("../assets/share.png").as_slice();
     (headers("image/png", DAY), bytes)
-}
-
-pub(crate) async fn badge(State(site): Shared) -> impl IntoResponse {
-    let (state, color) = if site.bot.is_connected() {
-        ("online", "#2e7d32")
-    } else {
-        ("offline", "#b3261e")
-    };
-    let badge = format!(
-        r##"<svg xmlns="http://www.w3.org/2000/svg" width="106" height="20" role="img" aria-label="Discord bot: {state}"><title>Discord bot: {state}</title><rect width="56" height="20" fill="#4b2e6f"/><rect x="56" width="50" height="20" fill="{color}"/><g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11"><text x="28" y="14">Discord</text><text x="81" y="14">{state}</text></g></svg>"##
-    );
-    (headers("image/svg+xml", "public, max-age=60"), badge)
 }

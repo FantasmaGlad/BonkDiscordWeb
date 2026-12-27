@@ -3,6 +3,7 @@
 
 mod api;
 mod assets;
+mod badge;
 mod chart;
 mod commands;
 mod discord;
@@ -93,7 +94,8 @@ fn files() -> Router<Arc<Site>> {
         .route("/favicon.ico", get(assets::favicon))
         .route("/apple-touch-icon.png", get(assets::touch_icon))
         .route("/share.png", get(assets::share))
-        .route("/badge.svg", get(assets::badge))
+        .route("/badge.svg", get(badge::state))
+        .route("/badge/commands.svg", get(badge::commands))
         .route("/robots.txt", get(seo::robots))
         .route("/sitemap.xml", get(seo::sitemap))
         .route("/catalog.atom", get(feeds::catalog))

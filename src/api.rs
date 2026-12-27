@@ -100,7 +100,7 @@ pub(crate) async fn status(State(site): Shared) -> Json<Value> {
         .collect();
     let availability = health.availability(moment::now() / 60);
     Json(json!({
-        "schema_version": 2,
+        "schema_version": 3,
         "status": site.status(),
         "version": site.version,
         "bonk": site.bot.knowledge.version,
@@ -112,8 +112,9 @@ pub(crate) async fn status(State(site): Shared) -> Json<Value> {
         "catalog": {"sequence": catalog.sequence(), "expires": catalog.expires(),
             "images": catalog.images().len(), "stale": catalog.stale()},
         "machines": site.bot.simulator.machines().all().len(),
-        "commands_total": usage.total(),
-        "commands_by_name": usage.commands(),
+        "commands_all_time": usage.all_time(),
+        "commands_since": usage.since().map(|hour| moment::day(hour * 3600)),
+        "commands_by_name": usage.totals(),
         "commands_last_day": usage.series(hour, 24, 1),
     }))
 }
