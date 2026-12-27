@@ -3,14 +3,14 @@
 
 use std::fmt::Write as _;
 
-use bot_store::HOURS;
+const HOURS: usize = 24;
 
 const HEIGHT: u64 = 120;
 const STEP: usize = 25;
 const BAR: usize = 21;
 const WIDTH: usize = STEP * HOURS;
 
-pub(crate) fn last_day(day: &[u64; HOURS]) -> String {
+pub(crate) fn last_day(day: &[u64]) -> String {
     let highest = day.iter().copied().max().unwrap_or(0);
     let total: u64 = day.iter().sum();
     let mut svg = format!(

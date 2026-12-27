@@ -9,7 +9,7 @@ use axum::extract::State;
 use axum::http::{StatusCode, header};
 use axum::response::{Html, IntoResponse};
 use bot_chat::hour_now;
-use bot_store::HOURS;
+const HOURS: usize = 24;
 use serde::Serialize;
 
 use crate::{Site, chart, page};
@@ -31,7 +31,7 @@ struct Api {
     machines: usize,
     commands_total: u64,
     commands_by_name: BTreeMap<String, u64>,
-    commands_last_day: [u64; HOURS],
+    commands_last_day: Vec<u64>,
 }
 
 impl Site {
@@ -67,11 +67,11 @@ pub(crate) async fn api(State(site): State<Arc<Site>>) -> impl IntoResponse {
         version: site.version,
         bonk: site.bot.knowledge.version.clone(),
         uptime_seconds: site.started.elapsed().as_secs(),
-        images: site.bot.knowledge.catalog().len(),
+        images: site.bot.knowledge.catalog().images().len(),
         machines: site.bot.simulator.machines().all().len(),
         commands_total: usage.total(),
         commands_by_name: usage.commands().clone(),
-        commands_last_day: usage.last_day(hour_now()),
+        commands_last_day: usage.series(hour_now(), HOURS, 1),
     };
     ([(header::CACHE_CONTROL, "public, max-age=30")], Json(body))
 }
@@ -93,7 +93,7 @@ pub(crate) async fn page(State(site): State<Arc<Site>>) -> Html<String> {
         site.version,
         page::escape(&site.bot.knowledge.version),
         uptime(site.started.elapsed().as_secs()),
-        chart::last_day(&usage.last_day(hour_now())),
+        chart::last_day(&usage.series(hour_now(), HOURS, 1)),
     );
     page::render(
         "Bonk on Discord",

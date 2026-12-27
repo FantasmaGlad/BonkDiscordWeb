@@ -1,9 +1,10 @@
 <h2>What the bot reads</h2>
 <p>The commands sent to it, the messages that mention it, and the message chosen with one of its menu commands. It does not receive the content of the other messages.</p>
-<p>A file sent with <code>/report</code> is read in memory to write its summary, shown to its author alone, and is not kept.</p>
+<p>A file sent with <code>/report</code> or <code>/hash</code> is read in memory to write the answer, and is not kept. The answer to <code>/report</code> is shown to its author alone.</p>
 <h2>What the bot keeps</h2>
 <p>The number of uses of each command per hour, for 90 days, without the member, the server or the text of the command. The results of recent simulations stay in memory, without their author, until they are replaced or the service restarts.</p>
-<p>The identifier of a member who sends commands stays in memory to limit their number, and is never written to disk.</p>
+<p>For a member who uses <code>/follow</code>: their identifier, the systems and the architectures they follow, to send them private messages. This is erased by <code>/unfollow</code>, when a message is refused, and within a day after they leave the server.</p>
+<p>The identifier of a member who sends other commands stays in memory to limit their number, and is never written to disk.</p>
 <h2>Moderation</h2>
 <p>A sanction is written in a private channel of the Discord server, with the member, the reason and the date. It stays there until it is deleted. Discord keeps its own audit log.</p>
 <h2>Third parties</h2>
