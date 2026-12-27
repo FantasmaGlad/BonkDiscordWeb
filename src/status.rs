@@ -124,9 +124,10 @@ fn facts(site: &Site) -> String {
     let health = site.bot.store.health();
     let (minute, hour) = (moment::now() / 60, moment::hour_now());
     let none = || "no data".to_owned();
-    let answer = |percent| {
-        let bound = health.latency(hour, percent);
-        bound.map_or_else(none, |millis| format!("{millis} ms or less"))
+    let answer = |percent| health.latency(hour, percent);
+    let answers = match (answer(50), answer(99)) {
+        (Some(half), Some(most)) => format!("{half} ms, {most} ms"),
+        _ => none(),
     };
     let catalog = site.bot.knowledge.catalog();
     let published = match catalog.sequence() {
@@ -134,6 +135,7 @@ fn facts(site: &Site) -> String {
         sequence => moment::stamp(sequence),
     };
     let rows = [
+        ("Servers", grouped(site.bot.servers() as u64)),
         (
             "Commands, all time",
             grouped(site.bot.store.usage().all_time()),
@@ -142,8 +144,7 @@ fn facts(site: &Site) -> String {
             "Available, 30 days",
             health.availability(minute).map_or_else(none, hundredths),
         ),
-        ("Median answer time, 24 h", answer(50)),
-        ("99th percentile, 24 h", answer(99)),
+        ("Answer time, p50, p99", answers),
         ("Catalog published", published),
         (
             "Images, dead links",

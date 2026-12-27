@@ -87,7 +87,7 @@ pub(crate) async fn play(site: &Site, machine: &str, run: &str) -> String {
     format!(
         "<pre tabindex=\"0\">{}</pre><p class=\"note\">{} Run on the simulated machine <a href=\"/machines/{machine}\">{machine}</a>.</p>",
         escape(outcome.transcript().trim_end()),
-        bot_chat::ending(&outcome, Language::English)
+        bot_chat::ending(&outcome, Language::ENGLISH)
     )
 }
 

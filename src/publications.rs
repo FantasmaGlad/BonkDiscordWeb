@@ -19,7 +19,7 @@ const CHANGES: usize = 5;
 const SUMMARY: &str = "The publications of the signed Bonk catalog that changed a version, a link, a hash or a system, latest first.";
 
 pub(crate) fn heading(kind: ChangeKind) -> &'static str {
-    Language::English.text(&format!("change.{}", kind.id()))
+    Language::ENGLISH.text(&format!("change.{}", kind.id()))
 }
 
 pub(crate) fn outline(publication: &Publication) -> String {

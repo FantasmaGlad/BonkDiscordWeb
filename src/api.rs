@@ -67,7 +67,7 @@ pub(crate) async fn status(State(site): Shared) -> Json<Value> {
         .collect();
     let availability = health.availability(moment::now() / 60);
     Json(json!({
-        "schema_version": 3,
+        "schema_version": 4,
         "status": site.status(),
         "version": site.version,
         "bonk": site.bot.knowledge.version,
@@ -79,6 +79,7 @@ pub(crate) async fn status(State(site): Shared) -> Json<Value> {
         "catalog": {"sequence": catalog.sequence(), "expires": catalog.expires(),
             "images": catalog.images().len(), "stale": catalog.stale()},
         "machines": site.bot.simulator.machines().all().len(),
+        "servers": site.bot.servers(),
         "commands_all_time": usage.all_time(),
         "commands_since": usage.since().map(|hour| moment::day(hour * 3600)),
         "commands_by_name": usage.totals(),
@@ -90,7 +91,7 @@ pub(crate) async fn cli(State(site): Shared) -> Json<Value> {
     let knowledge = &site.bot.knowledge;
     let refused = COMMANDS.iter().filter_map(|rule| {
         let why = rule.refused?;
-        Some(json!({"command": rule.name, "reason": Language::English.text(&format!("reason.{}", why.id()))}))
+        Some(json!({"command": rule.name, "reason": Language::ENGLISH.text(&format!("reason.{}", why.id()))}))
     });
     let machines = site.bot.simulator.machines().all().iter();
     let machines = machines
