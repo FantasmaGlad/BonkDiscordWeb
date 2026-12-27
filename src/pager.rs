@@ -6,13 +6,13 @@ use serde::Deserialize;
 #[derive(Debug, Default, Deserialize)]
 pub(crate) struct Turn {
     #[serde(default)]
-    page: Option<usize>,
+    pub(crate) page: Option<usize>,
 }
 
 pub(crate) struct Pager {
     base: String,
-    number: usize,
-    pages: usize,
+    pub(crate) number: usize,
+    pub(crate) pages: usize,
     size: usize,
 }
 

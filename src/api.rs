@@ -14,6 +14,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::incidents::latest_first;
+use crate::pager::{Pager, Turn};
 use crate::{Shared, discord};
 
 const PAGE: usize = 50;
@@ -33,12 +34,6 @@ pub(crate) struct Images {
     max_gb: Option<u64>,
     #[serde(default)]
     text: String,
-    #[serde(default)]
-    page: Option<usize>,
-}
-
-#[derive(Deserialize)]
-pub(crate) struct At {
     #[serde(default)]
     page: Option<usize>,
 }
@@ -145,14 +140,13 @@ pub(crate) async fn images(
         text: asked.text,
     };
     let found = catalog.select(&filter);
-    let page = asked.page.unwrap_or(1);
-    let pages = found.len().div_ceil(PAGE).max(1);
-    if !(1..=pages).contains(&page) {
+    let turn = Turn { page: asked.page };
+    let Some(pager) = Pager::new("/api/images", &turn, found.len(), PAGE) else {
         return refuse(StatusCode::NOT_FOUND, "no such page");
-    }
-    let shown = found.iter().skip((page - 1) * PAGE).take(PAGE);
+    };
+    let shown = pager.cut(&found).iter();
     Json(json!({
-        "schema_version": 1, "sequence": catalog.sequence(), "count": found.len(), "page": page, "pages": pages,
+        "schema_version": 1, "sequence": catalog.sequence(), "count": found.len(), "page": pager.number, "pages": pager.pages,
         "images": shown.map(|image| describe(image)).collect::<Vec<_>>(),
     }))
     .into_response()
@@ -184,23 +178,17 @@ pub(crate) async fn hash(State(site): Shared, Path(sha256): Path<String>) -> Res
 
 pub(crate) async fn changes(
     State(site): Shared,
-    at: Result<Query<At>, QueryRejection>,
+    turn: Result<Query<Turn>, QueryRejection>,
 ) -> Response {
-    let Ok(Query(at)) = at else {
+    let Ok(Query(turn)) = turn else {
         return refuse(StatusCode::BAD_REQUEST, "page: a number is expected");
     };
     let history = site.bot.knowledge.history();
-    let page = at.page.unwrap_or(1);
-    let pages = history.len().div_ceil(PUBLICATIONS).max(1);
-    if !(1..=pages).contains(&page) {
+    let latest: Vec<_> = history.iter().rev().collect();
+    let Some(pager) = Pager::new("/api/changes", &turn, latest.len(), PUBLICATIONS) else {
         return refuse(StatusCode::NOT_FOUND, "no such page");
-    }
-    let latest = history.iter().rev();
-    let shown: Vec<_> = latest
-        .skip((page - 1) * PUBLICATIONS)
-        .take(PUBLICATIONS)
-        .collect();
-    Json(json!({"schema_version": 1, "page": page, "pages": pages, "publications": shown}))
+    };
+    Json(json!({"schema_version": 1, "page": pager.number, "pages": pager.pages, "publications": pager.cut(&latest)}))
         .into_response()
 }
 
