@@ -1,18 +1,21 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
-use std::collections::BTreeMap;
-use std::sync::Arc;
+use std::fmt::Write as _;
 
 use axum::Json;
-use axum::extract::State;
+use axum::extract::{Query, State};
 use axum::http::{StatusCode, header};
 use axum::response::{Html, IntoResponse};
-use bot_chat::hour_now;
-const HOURS: usize = 24;
-use serde::Serialize;
+use bot_chat::{Component, moment};
+use serde::{Deserialize, Serialize};
 
-use crate::{Site, chart, page};
+use crate::chart::{self, PERIODS, Period};
+use crate::page::{Page, escape};
+use crate::{Shared, Site};
+
+const SUMMARY: &str = "The Discord bot of Bonk runs its commands on simulated machines, checks images against the signed catalog and explains error codes.";
+const MOST_USED: usize = 12;
 
 #[derive(Serialize)]
 struct Ping {
@@ -20,31 +23,28 @@ struct Ping {
     version: &'static str,
 }
 
-#[derive(Serialize)]
-struct Api {
-    schema_version: u8,
-    status: &'static str,
-    version: &'static str,
-    bonk: String,
-    uptime_seconds: u64,
-    images: usize,
-    machines: usize,
-    commands_total: u64,
-    commands_by_name: BTreeMap<String, u64>,
-    commands_last_day: Vec<u64>,
+#[derive(Default, Deserialize)]
+pub(crate) struct Choice {
+    #[serde(default)]
+    period: String,
 }
 
 impl Site {
-    fn status(&self) -> &'static str {
+    pub(crate) fn status(&self) -> &'static str {
         if self.bot.is_connected() {
             "ok"
         } else {
             "disconnected"
         }
     }
+
+    pub(crate) fn works(&self, component: Component) -> Option<bool> {
+        let checks = self.bot.checks.read();
+        checks.get(&component).map(|check| check.works)
+    }
 }
 
-pub(crate) async fn ping(State(site): State<Arc<Site>>) -> impl IntoResponse {
+pub(crate) async fn ping(State(site): Shared) -> impl IntoResponse {
     let status = site.status();
     let code = if status == "ok" {
         StatusCode::OK
@@ -59,45 +59,162 @@ pub(crate) async fn ping(State(site): State<Arc<Site>>) -> impl IntoResponse {
     )
 }
 
-pub(crate) async fn api(State(site): State<Arc<Site>>) -> impl IntoResponse {
-    let usage = site.bot.store.usage();
-    let body = Api {
-        schema_version: 1,
-        status: site.status(),
-        version: site.version,
-        bonk: site.bot.knowledge.version.clone(),
-        uptime_seconds: site.started.elapsed().as_secs(),
-        images: site.bot.knowledge.catalog().images().len(),
-        machines: site.bot.simulator.machines().all().len(),
-        commands_total: usage.total(),
-        commands_by_name: usage.commands().clone(),
-        commands_last_day: usage.series(hour_now(), HOURS, 1),
-    };
-    ([(header::CACHE_CONTROL, "public, max-age=30")], Json(body))
+pub(crate) fn hundredths(value: u64) -> String {
+    format!("{}.{:02} %", value / 100, value % 100)
 }
 
-fn uptime(seconds: u64) -> String {
-    let (days, hours, minutes) = (seconds / 86_400, seconds / 3600 % 24, seconds / 60 % 60);
-    format!("{days} d {hours} h {minutes} min")
+fn chosen(choice: &Choice) -> Period {
+    let mut known = PERIODS.into_iter();
+    known
+        .find(|period| period.id == choice.period)
+        .unwrap_or(PERIODS[0])
 }
 
-pub(crate) async fn page(State(site): State<Arc<Site>>) -> Html<String> {
-    let usage = site.bot.store.usage();
-    let state = if site.bot.is_connected() {
-        "Online"
-    } else {
-        "Disconnected from Discord"
+fn parts(site: &Site) -> String {
+    let mut list = String::from("<ul class=\"parts\" aria-label=\"Parts of the service\">");
+    for component in Component::ALL {
+        let (class, state) = match site.works(component) {
+            Some(true) => ("ok", "OK"),
+            Some(false) => ("error", "ERROR"),
+            None => ("unknown", "Not checked yet"),
+        };
+        let title = Component::title(component.id());
+        let _ = write!(
+            list,
+            "<li class=\"{class}\">{title} <strong>{state}</strong></li>"
+        );
+    }
+    list.push_str("</ul>");
+    list
+}
+
+fn periods(current: Period) -> String {
+    let links: String = PERIODS
+        .iter()
+        .map(|period| {
+            let here = if period.id == current.id {
+                " aria-current=\"true\""
+            } else {
+                ""
+            };
+            let address = if period.id == PERIODS[0].id {
+                "/".to_owned()
+            } else {
+                format!("/?period={}", period.id)
+            };
+            format!("<li><a href=\"{address}\"{here}>{}</a></li>", period.title)
+        })
+        .collect();
+    format!("<nav class=\"periods\" aria-label=\"Period\"><ul>{links}</ul></nav>")
+}
+
+fn facts(site: &Site) -> String {
+    let health = site.bot.store.health();
+    let (minute, hour) = (moment::now() / 60, moment::hour_now());
+    let none = || "no data yet".to_owned();
+    let answer = |percent| {
+        let bound = health.latency(hour, percent);
+        bound.map_or_else(none, |millis| format!("{millis} ms or less"))
     };
+    let catalog = site.bot.knowledge.catalog();
+    let published = match catalog.sequence() {
+        0 => none(),
+        sequence => moment::stamp(sequence),
+    };
+    let rows = [
+        (
+            "Available, 30 days",
+            health.availability(minute).map_or_else(none, hundredths),
+        ),
+        ("Half of the answers, 24 h", answer(50)),
+        ("99 % of the answers, 24 h", answer(99)),
+        ("Catalog published", published),
+        (
+            "Images, broken links",
+            format!("{}, {}", catalog.images().len(), catalog.stale()),
+        ),
+        ("Simulated Bonk", site.bot.knowledge.version.clone()),
+    ];
+    let rows: String = rows
+        .iter()
+        .map(|(name, value)| format!("<div><dt>{name}</dt><dd>{}</dd></div>", escape(value)))
+        .collect();
+    format!("<dl class=\"facts\">{rows}</dl>")
+}
+
+fn invite(site: &Site) -> String {
+    let invite = site.bot.settings.invite.as_deref();
+    invite.map_or_else(String::new, |address| {
+        format!(
+            "<a class=\"button\" href=\"{}\">Join the server</a>",
+            escape(address)
+        )
+    })
+}
+
+pub(crate) async fn page(State(site): Shared, Query(choice): Query<Choice>) -> Html<String> {
+    let period = chosen(&choice);
+    let hour = moment::hour_now();
+    let series = site
+        .bot
+        .store
+        .usage()
+        .series(hour, period.slots, period.hours);
     let body = format!(
-        "<dl><dt>State</dt><dd>{state}</dd><dt>Version</dt><dd>{}</dd><dt>Simulated Bonk</dt><dd>{}</dd><dt>Running for</dt><dd>{}</dd></dl>\n<h2>Commands</h2>\n{}",
-        site.version,
-        page::escape(&site.bot.knowledge.version),
-        uptime(site.started.elapsed().as_secs()),
-        chart::last_day(&usage.series(hour_now(), HOURS, 1)),
+        "<div class=\"bar\">{}{}</div>\n{}\n{}\n{}",
+        parts(&site),
+        invite(&site),
+        periods(period),
+        chart::draw(&series, hour, period),
+        facts(&site)
     );
-    page::render(
-        "Bonk on Discord",
-        "The Discord bot of Bonk runs its commands on simulated machines and explains its error codes.",
-        &body,
-    )
+    Page::new("/", "Bonk on Discord", SUMMARY, body).render(&site)
+}
+
+pub(crate) async fn usage(State(site): Shared) -> Html<String> {
+    let usage = site.bot.store.usage();
+    let mut commands: Vec<(&String, &u64)> = usage.commands().iter().collect();
+    commands.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
+    let rows: String = commands
+        .into_iter()
+        .take(MOST_USED)
+        .map(|(name, runs)| format!("<tr><td>{}</td><td>{runs}</td></tr>", escape(name)))
+        .collect();
+    let body = if rows.is_empty() {
+        "<p>No command yet.</p>".to_owned()
+    } else {
+        format!(
+            "<table><thead><tr><th>Command</th><th>Uses in 90 days</th></tr></thead><tbody>{rows}</tbody></table>"
+        )
+    };
+    let summary =
+        "The commands used most on the Discord server of Bonk, counted without their authors.";
+    Page::new("/usage", "Usage", summary, body).render(&site)
+}
+
+pub(crate) async fn versions(State(site): Shared) -> Html<String> {
+    let catalog = site.bot.knowledge.catalog();
+    let started = moment::now().saturating_sub(site.started.elapsed().as_secs());
+    let rows = [
+        ("Bot", site.version.to_owned()),
+        ("Running since", moment::stamp(started)),
+        ("SHA-256 of the bot", site.hashes.bot.clone()),
+        ("Simulated Bonk", site.bot.knowledge.version.clone()),
+        ("SHA-256 of Bonk", site.hashes.bonk.clone()),
+        ("Catalog", moment::stamp(catalog.sequence())),
+        ("Catalog valid until", moment::stamp(catalog.expires())),
+    ];
+    let rows: String = rows
+        .iter()
+        .map(|(name, value)| {
+            format!(
+                "<div><dt>{name}</dt><dd><code>{}</code></dd></div>",
+                escape(value)
+            )
+        })
+        .collect();
+    let body = format!("<dl class=\"facts wide\">{rows}</dl>");
+    let summary =
+        "What runs now: the bot, the Bonk program it simulates and the signed catalog it reads.";
+    Page::new("/versions", "Versions", summary, body).render(&site)
 }
