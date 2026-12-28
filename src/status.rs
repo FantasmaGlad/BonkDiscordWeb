@@ -2,11 +2,13 @@
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
 use std::fmt::Write as _;
+use std::sync::Arc;
 
 use axum::Json;
 use axum::extract::{Query, State};
 use axum::http::{StatusCode, header};
 use axum::response::{Html, IntoResponse};
+use bot_catalog::Catalog;
 use bot_core::{Component, moment};
 use serde::{Deserialize, Serialize};
 
@@ -15,7 +17,8 @@ use crate::page::{Page, escape};
 use crate::{Shared, Site};
 
 const SUMMARY: &str = "The Bonk Discord bot runs Bonk commands on simulated machines, checks images against the signed catalog and explains error codes.";
-const MOST_USED: usize = 12;
+const MOST_USED: usize = 11;
+const NO_DATA: &str = "no data";
 
 #[derive(Serialize)]
 struct Ping {
@@ -36,6 +39,11 @@ impl Site {
         } else {
             "disconnected"
         }
+    }
+
+    pub(crate) fn catalog(&self) -> Option<Arc<Catalog>> {
+        let catalog = self.bot.knowledge.catalog();
+        catalog.is_loaded().then_some(catalog)
     }
 
     pub(crate) fn works(&self, component: Component) -> Option<bool> {
@@ -120,20 +128,16 @@ fn periods(current: Period) -> String {
     format!("<nav class=\"periods\" aria-label=\"Period\"><ul>{links}</ul></nav>")
 }
 
+fn known<T>(value: Option<T>, show: impl Fn(T) -> String) -> String {
+    value.map_or_else(|| NO_DATA.to_owned(), show)
+}
+
 fn facts(site: &Site) -> String {
     let health = site.bot.store.health();
     let (minute, hour) = (moment::now() / 60, moment::hour_now());
-    let none = || "no data".to_owned();
-    let answer = |percent| health.latency(hour, percent);
-    let answers = match (answer(50), answer(99)) {
-        (Some(half), Some(most)) => format!("{half} ms, {most} ms"),
-        _ => none(),
-    };
-    let catalog = site.bot.knowledge.catalog();
-    let published = match catalog.sequence() {
-        0 => none(),
-        sequence => moment::stamp(sequence),
-    };
+    let answers = health.latency(hour, 50).zip(health.latency(hour, 99));
+    let catalog = site.catalog();
+    let catalog = catalog.as_deref();
     let rows = [
         ("Servers", grouped(site.bot.servers() as u64)),
         (
@@ -142,13 +146,19 @@ fn facts(site: &Site) -> String {
         ),
         (
             "Available, 30 days",
-            health.availability(minute).map_or_else(none, hundredths),
+            known(health.availability(minute), hundredths),
         ),
-        ("Answer time, p50, p99", answers),
-        ("Catalog published", published),
+        (
+            "Answer time, p50, p99",
+            known(answers, |(half, most)| format!("{half} ms, {most} ms")),
+        ),
+        (
+            "Catalog published",
+            known(catalog, |c| moment::stamp(c.sequence())),
+        ),
         (
             "Images, dead links",
-            format!("{}, {}", catalog.images().len(), catalog.stale()),
+            known(catalog, |c| format!("{}, {}", c.images().len(), c.stale())),
         ),
     ];
     let rows: String = rows
@@ -209,16 +219,16 @@ pub(crate) async fn usage(State(site): Shared) -> Html<String> {
         .take(MOST_USED)
         .map(|(name, runs)| format!("<tr><td>{}</td><td>{runs}</td></tr>", escape(name)))
         .collect();
-    let body = if rows.is_empty() {
-        "<p>No command is counted.</p>".to_owned()
+    let table = if rows.is_empty() {
+        String::new()
     } else {
         format!(
             "<table><thead><tr><th>Command</th><th>Uses, all time</th></tr></thead><tbody>{rows}</tbody></table>"
         )
     };
     let since = usage.since().map_or_else(moment::now, |hour| hour * 3600);
-    let summary = format!(
-        "{} {} since {}, counted without their authors. The most used come first.",
+    let body = format!(
+        "<p>{} {} since {}.</p>{table}",
         grouped(usage.all_time()),
         if usage.all_time() == 1 {
             "command"
@@ -227,11 +237,14 @@ pub(crate) async fn usage(State(site): Shared) -> Html<String> {
         },
         moment::day(since)
     );
-    Page::new("/usage", "Usage", &summary, body).render(&site)
+    let summary =
+        "The commands sent to the bot, counted without their authors. The most used come first.";
+    Page::new("/usage", "Usage", summary, body).render(&site)
 }
 
 pub(crate) async fn versions(State(site): Shared) -> Html<String> {
-    let catalog = site.bot.knowledge.catalog();
+    let catalog = site.catalog();
+    let catalog = catalog.as_deref();
     let started = moment::now().saturating_sub(site.started.elapsed().as_secs());
     let rows = [
         ("Bot", site.version.to_owned()),
@@ -239,8 +252,11 @@ pub(crate) async fn versions(State(site): Shared) -> Html<String> {
         ("SHA-256 of the bot", site.hashes.bot.clone()),
         ("Simulated Bonk", site.bot.knowledge.version.clone()),
         ("SHA-256 of Bonk", site.hashes.bonk.clone()),
-        ("Catalog", moment::stamp(catalog.sequence())),
-        ("Catalog valid until", moment::stamp(catalog.expires())),
+        ("Catalog", known(catalog, |c| moment::stamp(c.sequence()))),
+        (
+            "Catalog valid until",
+            known(catalog, |c| moment::stamp(c.expires())),
+        ),
     ];
     let rows: String = rows
         .iter()

@@ -3,17 +3,17 @@
 
 use axum::extract::{Query, State};
 use axum::response::{IntoResponse, Response};
+use bot_chat::Bot;
 use bot_core::{Component, moment};
 use bot_store::Incident;
 
 use crate::missing::missing;
-use crate::page::Page;
+use crate::page::{Page, escape};
 use crate::pager::{Pager, Turn};
 use crate::{Shared, Site};
 
+const PATH: &str = "/incidents";
 const SIZE: usize = 8;
-const SUMMARY: &str =
-    "Outages of two minutes or more, recorded by the service, latest first. Times are in UTC.";
 
 pub(crate) fn latest_first(site: &Site) -> Vec<Incident> {
     let mut incidents = site.bot.store.health().incidents().to_vec();
@@ -34,9 +34,21 @@ pub(crate) fn lasted(incident: &Incident) -> String {
     }
 }
 
+fn anchor(incident: &Incident) -> String {
+    format!("{}-{}", incident.component, incident.started)
+}
+
+pub(crate) fn identity(incident: &Incident) -> String {
+    format!("{PATH}#{}", anchor(incident))
+}
+
+pub(crate) fn address(at: usize, incident: &Incident) -> String {
+    format!("{}#{}", Pager::address_of(PATH, at, SIZE), anchor(incident))
+}
+
 pub(crate) async fn page(State(site): Shared, Query(turn): Query<Turn>) -> Response {
     let incidents = latest_first(&site);
-    let Some(pager) = Pager::new("/incidents", &turn, incidents.len(), SIZE) else {
+    let Some(pager) = Pager::new(PATH, &turn, incidents.len(), SIZE) else {
         return missing(&site);
     };
     let rows: String = pager
@@ -44,7 +56,8 @@ pub(crate) async fn page(State(site): Shared, Query(turn): Query<Turn>) -> Respo
         .iter()
         .map(|incident| {
             format!(
-                "<tr><td>{}</td><td>{}</td><td>{}</td></tr>",
+                "<tr id=\"{}\"><td>{}</td><td>{}</td><td>{}</td></tr>",
+                escape(&anchor(incident)),
                 moment::stamp(incident.started * 60),
                 Component::title(&incident.component),
                 lasted(incident)
@@ -60,7 +73,11 @@ pub(crate) async fn page(State(site): Shared, Query(turn): Query<Turn>) -> Respo
         )
     };
     let title = format!("Incidents{}", pager.suffix());
-    let page = Page::new(pager.path(), &title, &pager.summary(SUMMARY), body);
+    let summary = format!(
+        "Outages of {} minutes or more, recorded by the service, latest first. Times are in UTC.",
+        Bot::TOLERATED_MINUTES
+    );
+    let page = Page::new(pager.path(), &title, &pager.summary(&summary), body);
     let page = if incidents.is_empty() {
         page.unlisted()
     } else {

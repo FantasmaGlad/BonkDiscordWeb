@@ -16,6 +16,14 @@ pub(crate) struct Pager {
     size: usize,
 }
 
+fn numbered(base: &str, number: usize) -> String {
+    if number == 1 {
+        base.to_owned()
+    } else {
+        format!("{base}?page={number}")
+    }
+}
+
 impl Pager {
     pub(crate) fn new(base: &str, turn: &Turn, items: usize, size: usize) -> Option<Self> {
         let pages = items.div_ceil(size).max(1);
@@ -26,6 +34,10 @@ impl Pager {
             pages,
             size,
         })
+    }
+
+    pub(crate) fn address_of(base: &str, at: usize, size: usize) -> String {
+        numbered(base, at / size + 1)
     }
 
     pub(crate) fn cut<'a, T>(&self, items: &'a [T]) -> &'a [T] {
@@ -55,11 +67,7 @@ impl Pager {
     }
 
     fn address(&self, number: usize) -> String {
-        if number == 1 {
-            self.base.clone()
-        } else {
-            format!("{}?page={number}", self.base)
-        }
+        numbered(&self.base, number)
     }
 
     pub(crate) fn links(&self) -> String {

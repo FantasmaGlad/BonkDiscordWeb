@@ -8,7 +8,7 @@ use axum::http::header;
 use axum::response::IntoResponse;
 use bot_core::{Component, moment};
 
-use crate::incidents::{lasted, latest_first};
+use crate::incidents::{address, identity, lasted, latest_first};
 use crate::page::escape;
 use crate::publications::{heading, outline};
 use crate::{Shared, Site};
@@ -16,6 +16,7 @@ use crate::{Shared, Site};
 const ENTRIES: usize = 30;
 
 struct Entry {
+    id: String,
     address: String,
     title: String,
     updated: u64,
@@ -33,10 +34,11 @@ fn feed(site: &Site, name: &str, path: &str, page: &str, entries: &[Entry]) -> i
     for entry in entries {
         let _ = writeln!(
             feed,
-            "<entry><id>{root}{0}</id><title>{1}</title><updated>{2}</updated><link href=\"{root}{0}\"/><content type=\"text\">{3}</content></entry>",
-            escape(&entry.address),
+            "<entry><id>{root}{}</id><title>{}</title><updated>{}</updated><link href=\"{root}{}\"/><content type=\"text\">{}</content></entry>",
+            escape(&entry.id),
             escape(&entry.title),
             moment::iso(entry.updated),
+            escape(&entry.address),
             escape(&entry.text)
         );
     }
@@ -57,8 +59,10 @@ pub(crate) async fn catalog(State(site): Shared) -> impl IntoResponse {
                 let arch = change.arch.as_deref().unwrap_or_default();
                 let _ = write!(text, "\n{}: {} {arch}", heading(change.kind), change.title);
             }
+            let address = format!("/catalog/{}", publication.sequence);
             Entry {
-                address: format!("/catalog/{}", publication.sequence),
+                id: address.clone(),
+                address,
                 title: format!("Catalog of {}", moment::stamp(publication.sequence)),
                 updated: publication.sequence,
                 text,
@@ -79,10 +83,12 @@ pub(crate) async fn incidents(State(site): Shared) -> impl IntoResponse {
     let entries: Vec<Entry> = latest_first(&site)
         .iter()
         .take(ENTRIES)
-        .map(|incident| {
+        .enumerate()
+        .map(|(at, incident)| {
             let part = Component::title(&incident.component);
             Entry {
-                address: format!("/incidents#{}-{}", incident.component, incident.started),
+                id: identity(incident),
+                address: address(at, incident),
                 title: format!("{part}: {}", moment::stamp(incident.started * 60)),
                 updated: incident.ended.unwrap_or(incident.started) * 60,
                 text: format!("Duration: {}.", lasted(incident)),

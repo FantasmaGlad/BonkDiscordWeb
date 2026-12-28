@@ -39,7 +39,6 @@ use bot_core::Limiter;
 pub use interactions::{PublicKey, PublicKeyError};
 pub use visitors::visitors;
 
-const MAX_BODY: usize = 4 << 20;
 const POLICY: &str = "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
 
 pub(crate) type Shared = State<Arc<Site>>;
@@ -115,10 +114,15 @@ pub fn router(site: Arc<Site>) -> Router {
         .merge(pages().merge(data()).route_layer(limit))
         .merge(files())
         .route("/ping", get(status::ping))
-        .route("/interactions", post(interactions::receive))
-        .route("/github", post(github::receive))
+        .route(
+            "/interactions",
+            post(interactions::receive).layer(DefaultBodyLimit::max(interactions::LARGEST)),
+        )
+        .route(
+            "/github",
+            post(github::receive).layer(DefaultBodyLimit::max(github::LARGEST)),
+        )
         .fallback(missing::page)
-        .layer(DefaultBodyLimit::max(MAX_BODY))
         .layer(map_response_with_state(Arc::clone(&site), protect))
         .with_state(site)
 }

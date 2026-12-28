@@ -7,7 +7,7 @@ use axum::extract::{Path, Query, Request, State};
 use axum::http::{StatusCode, header};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
-use bot_catalog::{Image, Query as Filter, Sum, Verdict};
+use bot_catalog::{Catalog, Image, Query as Filter, Sum, Verdict};
 use bot_core::{Component, moment};
 use bot_simulation::COMMANDS;
 use bot_text::Language;
@@ -56,11 +56,17 @@ fn refuse(code: StatusCode, why: &str) -> Response {
     (code, Json(json!({"error": why}))).into_response()
 }
 
+fn no_catalog() -> Response {
+    let refusal = refuse(StatusCode::SERVICE_UNAVAILABLE, "no catalog is loaded");
+    ([(header::CACHE_CONTROL, "no-store")], refusal).into_response()
+}
+
 pub(crate) async fn status(State(site): Shared) -> Json<Value> {
     let usage = site.bot.store.usage();
     let health = site.bot.store.health();
     let hour = moment::hour_now();
-    let catalog = site.bot.knowledge.catalog();
+    let catalog = site.catalog();
+    let catalog = catalog.as_deref();
     let parts: serde_json::Map<String, Value> = Component::ALL
         .into_iter()
         .map(|part| (part.id().to_owned(), json!(site.works(part))))
@@ -76,8 +82,8 @@ pub(crate) async fn status(State(site): Shared) -> Json<Value> {
         "parts": parts,
         "availability_hundredths_of_percent": availability,
         "answer_ms": {"median": health.latency(hour, 50), "p99": health.latency(hour, 99)},
-        "catalog": {"sequence": catalog.sequence(), "expires": catalog.expires(),
-            "images": catalog.images().len(), "stale": catalog.stale()},
+        "catalog": {"sequence": catalog.map(Catalog::sequence), "expires": catalog.map(Catalog::expires),
+            "images": catalog.map(|known| known.images().len()), "stale": catalog.map(Catalog::stale)},
         "machines": site.bot.simulator.machines().all().len(),
         "servers": site.bot.servers(),
         "commands_all_time": usage.all_time(),
@@ -131,7 +137,9 @@ pub(crate) async fn images(
     if asked.text.chars().count() > LONGEST_TEXT {
         return refuse(StatusCode::BAD_REQUEST, "text: 100 characters at most");
     }
-    let catalog = site.bot.knowledge.catalog();
+    let Some(catalog) = site.catalog() else {
+        return no_catalog();
+    };
     let filter = Filter {
         system: asked.system,
         arch: asked.arch,
@@ -161,7 +169,9 @@ pub(crate) async fn hash(State(site): Shared, Path(sha256): Path<String>) -> Res
             "64 hexadecimal digits are expected",
         );
     }
-    let catalog = site.bot.knowledge.catalog();
+    let Some(catalog) = site.catalog() else {
+        return no_catalog();
+    };
     let sum = Sum {
         sha256: sha256.to_ascii_lowercase(),
         name: None,
