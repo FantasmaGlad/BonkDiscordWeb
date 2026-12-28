@@ -91,6 +91,7 @@ fn files() -> Router<Arc<Site>> {
         .route("/share.png", get(assets::share))
         .route("/badge.svg", get(badge::state))
         .route("/badge/commands.svg", get(badge::commands))
+        .route("/badge/servers.svg", get(badge::servers))
         .route("/robots.txt", get(seo::robots))
         .route("/sitemap.xml", get(seo::sitemap))
         .route("/catalog.atom", get(feeds::catalog))

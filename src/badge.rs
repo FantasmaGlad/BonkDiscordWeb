@@ -42,3 +42,7 @@ pub(crate) async fn commands(State(site): Shared) -> impl IntoResponse {
     let runs = site.bot.store.usage().all_time();
     draw("Commands", &grouped(runs), PLAIN)
 }
+
+pub(crate) async fn servers(State(site): Shared) -> impl IntoResponse {
+    draw("Servers", &grouped(site.bot.servers() as u64), PLAIN)
+}

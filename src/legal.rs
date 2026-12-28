@@ -22,7 +22,7 @@ pub(crate) async fn privacy(State(site): Shared) -> Html<String> {
 
 pub(crate) async fn developers(State(site): Shared) -> Html<String> {
     let summary = format!(
-        "Read-only JSON, Atom feeds and two badges. No key; {BURST} requests at once, then {PER_MINUTE} per minute."
+        "Read-only JSON, Atom feeds and three badges. No key; {BURST} requests at once, then {PER_MINUTE} per minute."
     );
     let body = include_str!("../pages/developers.html").to_owned();
     Page::new("/developers", "API and feeds", &summary, body).render(&site)
