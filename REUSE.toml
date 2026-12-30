@@ -1,0 +1,23 @@
+version = 1
+
+[[annotations]]
+path = [
+    ".github/**",
+    ".gitignore",
+    "README.md",
+    "biome.json",
+    "docs/*.md",
+    "package.json",
+    "pnpm-lock.yaml",
+    "public/.nojekyll",
+    "public/CNAME",
+    "src/**.json",
+    "tsconfig.json",
+]
+SPDX-FileCopyrightText = "2026 FantasmaGlad"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["docs/icons/*", "public/*.ico", "public/*.png", "public/*.svg"]
+SPDX-FileCopyrightText = "The owner of each mark"
+SPDX-License-Identifier = "LicenseRef-Others"

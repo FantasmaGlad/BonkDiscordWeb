@@ -1,0 +1,10 @@
+{
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "files": {
+    "includes": ["**", "!dist", "!.ssr", "!public", "!docs", "!**/snapshot.json", "!**/sample.json"]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": { "preset": "recommended", "a11y": { "preset": "recommended" } }
+  }
+}

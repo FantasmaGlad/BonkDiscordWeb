@@ -1,0 +1,1831 @@
+{
+  "status": {
+    "schema_version": 4,
+    "version": "1.1.0",
+    "bonk": "0.1.17",
+    "sha256": {
+      "bot": "1e611ab039a140d4b66e94263b03a6add59a5fc03455378165bbf1b790433d53",
+      "bonk": "395cdc36784ceb24d0d56bfd4bd6e0bc411fe80d292dff5fd05dc94adda1a43c"
+    },
+    "started": 1798451583,
+    "uptime_seconds": 171287,
+    "parts": {
+      "discord": true,
+      "simulation": true,
+      "catalog": true,
+      "github": true,
+      "storage": true
+    },
+    "availability_hundredths_of_percent": 10000,
+    "answer_ms": {
+      "median": 5,
+      "p99": 20
+    },
+    "catalog": {
+      "sequence": 1798598874,
+      "expires": 1799808474,
+      "images": 694,
+      "stale": 15
+    },
+    "servers": 2,
+    "commands_all_time": 63,
+    "commands_since": "2026-12-27",
+    "commands_by_name": {
+      "bonk": 3,
+      "download": 3,
+      "explain": 1,
+      "find": 1,
+      "follow": 9,
+      "hash": 3,
+      "help": 2,
+      "image": 12,
+      "packages": 3,
+      "recommend": 7,
+      "run": 13,
+      "server": 2,
+      "setup": 4
+    },
+    "usage": [
+      {
+        "id": "24h",
+        "hours": 1,
+        "values": [
+          0,
+          0,
+          0,
+          1,
+          5,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "7d",
+        "hours": 6,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          16,
+          0,
+          13,
+          7,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "30d",
+        "hours": 24,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          20,
+          11,
+          0
+        ]
+      }
+    ]
+  },
+  "service": {
+    "schema_version": 1,
+    "site": "https://discord.bonk-os.app",
+    "invite": "https://discord.gg/umaeqZB27v",
+    "install": "https://discord.com/oauth2/authorize?client_id=1586737515727949866",
+    "limits": {
+      "burst": 60,
+      "per_minute": 60
+    },
+    "tolerated_minutes": 2
+  },
+  "cli": {
+    "schema_version": 1,
+    "bonk": "0.1.17",
+    "discord": [
+      {
+        "name": "run",
+        "summary": "Run a bonk command on a simulated machine",
+        "options": [
+          [
+            "command",
+            "The command, such as: bonk list --all"
+          ],
+          [
+            "machine",
+            "The simulated machine"
+          ]
+        ]
+      },
+      {
+        "name": "machines",
+        "summary": "List the simulated machines and their files",
+        "options": []
+      },
+      {
+        "name": "explain",
+        "summary": "Explain a Bonk error code",
+        "options": [
+          [
+            "code",
+            "The code, such as E1003, or words of its title"
+          ]
+        ]
+      },
+      {
+        "name": "image",
+        "summary": "Show an image of the signed catalog",
+        "options": [
+          [
+            "name",
+            "The system, version and architecture"
+          ]
+        ]
+      },
+      {
+        "name": "find",
+        "summary": "Search the images of the signed catalog",
+        "options": [
+          [
+            "system",
+            "The system, such as Debian"
+          ],
+          [
+            "arch",
+            "The processor, such as aarch64 for ARM64"
+          ],
+          [
+            "type",
+            "The kind of image: live, installer, rescue"
+          ],
+          [
+            "desktop",
+            "The desktop, such as gnome"
+          ],
+          [
+            "use",
+            "What it is for, such as servers"
+          ],
+          [
+            "max_gb",
+            "The largest download, in GB"
+          ],
+          [
+            "text",
+            "Words of the name or version"
+          ]
+        ]
+      },
+      {
+        "name": "hash",
+        "summary": "Check a SHA-256 hash against the signed catalog",
+        "options": [
+          [
+            "sha256",
+            "One hash or several"
+          ],
+          [
+            "file",
+            "A file of hashes, such as SHA256SUMS"
+          ]
+        ]
+      },
+      {
+        "name": "compare",
+        "summary": "Compare two images of the catalog",
+        "options": [
+          [
+            "first",
+            "One image"
+          ],
+          [
+            "second",
+            "The other"
+          ]
+        ]
+      },
+      {
+        "name": "recommend",
+        "summary": "Answer four questions and get up to three images",
+        "options": []
+      },
+      {
+        "name": "follow",
+        "summary": "Get a private message when a system changes",
+        "options": [
+          [
+            "system",
+            "The system; without it, what you follow is listed"
+          ],
+          [
+            "arch",
+            "The processor, such as aarch64 for ARM64"
+          ]
+        ]
+      },
+      {
+        "name": "unfollow",
+        "summary": "Stop these private messages",
+        "options": [
+          [
+            "system",
+            "The system; without it, all of them"
+          ]
+        ]
+      },
+      {
+        "name": "release",
+        "summary": "Show the latest release of Bonk",
+        "options": []
+      },
+      {
+        "name": "download",
+        "summary": "Get a file of the latest Bonk release",
+        "options": [
+          [
+            "platform",
+            "The system Bonk runs on"
+          ],
+          [
+            "arch",
+            "Its processor; the most common one by default"
+          ],
+          [
+            "edition",
+            "With the graphical app, or the command line only"
+          ]
+        ]
+      },
+      {
+        "name": "packages",
+        "summary": "Get the commands that add the repository and install Bonk",
+        "options": [
+          [
+            "manager",
+            "The package manager"
+          ],
+          [
+            "edition",
+            "With the graphical app, or the command line only"
+          ]
+        ]
+      },
+      {
+        "name": "diagnose",
+        "summary": "Read the file bonk diagnose writes, shown to you alone",
+        "options": [
+          [
+            "file",
+            "The JSON file that bonk diagnose writes"
+          ]
+        ]
+      },
+      {
+        "name": "setup",
+        "summary": "Choose what the bot announces on this server",
+        "options": []
+      },
+      {
+        "name": "help",
+        "summary": "List the commands of this bot",
+        "options": []
+      },
+      {
+        "name": "bonk",
+        "summary": "Bonk a member",
+        "options": [
+          [
+            "member",
+            "The member to bonk"
+          ]
+        ]
+      },
+      {
+        "name": "invite",
+        "summary": "Get the invitation to the Bonk server",
+        "options": []
+      },
+      {
+        "name": "add",
+        "summary": "Add this bot to your server or your account",
+        "options": []
+      }
+    ],
+    "machines": [
+      {
+        "id": "freebsd-desktop",
+        "title": "FreeBSD desktop",
+        "summary": "UFS system disk and USB drive"
+      },
+      {
+        "id": "linux-faulty",
+        "title": "Faulty drives",
+        "summary": "Drive too small, reader without a card, drive in use by the system"
+      },
+      {
+        "id": "linux-laptop",
+        "title": "Linux laptop",
+        "summary": "NVMe system disk, USB drive and SD card"
+      },
+      {
+        "id": "linux-server",
+        "title": "Linux server",
+        "summary": "SATA system disk, internal data disk, LVM volumes and USB drive"
+      },
+      {
+        "id": "macos-laptop",
+        "title": "MacBook",
+        "summary": "Apple silicon system disk and USB drive"
+      },
+      {
+        "id": "windows-laptop",
+        "title": "Windows laptop",
+        "summary": "NVMe system disk and USB drive"
+      }
+    ],
+    "samples": [
+      "SHA256SUMS",
+      "disc-only.iso",
+      "linux.iso",
+      "linux.iso.xz",
+      "notes.txt",
+      "truncated.iso"
+    ],
+    "commands": [
+      {
+        "command": "list",
+        "summary": "List the disks Bonk can write (shortcut for `disk list`)",
+        "help": "Usage: bonk list [OPTIONS]"
+      },
+      {
+        "command": "info",
+        "summary": "Detail of a disk (shortcut for `disk info`)",
+        "help": "Usage: bonk info [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "disk",
+        "summary": "Disks: list, detail, write, verify, repair the GPT",
+        "help": "Usage: bonk disk [OPTIONS] <COMMAND>"
+      },
+      {
+        "command": "disk list",
+        "summary": "List the disks Bonk can write (read-only)",
+        "help": "Usage: bonk disk list [OPTIONS]"
+      },
+      {
+        "command": "disk info",
+        "summary": "Detail of a disk (read-only)",
+        "help": "Usage: bonk disk info [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "disk write",
+        "summary": "Write an image to a disk, then verify it",
+        "help": "Usage: bonk disk write [OPTIONS] <TARGET> [SOURCE]"
+      },
+      {
+        "command": "disk verify",
+        "summary": "Compare a disk, or the disc in an optical drive, to an image, writing nothing",
+        "help": "Usage: bonk disk verify [OPTIONS] <TARGET> [SOURCE]"
+      },
+      {
+        "command": "disk repair-gpt",
+        "summary": "Repair the GPT of a disk or an image",
+        "help": "Usage: bonk disk repair-gpt [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "write",
+        "summary": "Write an image to a disk, then verify it (`--simulate`: to an image file)",
+        "help": "Usage: bonk write [OPTIONS] <TARGET> [SOURCE]"
+      },
+      {
+        "command": "verify",
+        "summary": "Compare a disk, or the disc in an optical drive, to an image, writing nothing",
+        "help": "Usage: bonk verify [OPTIONS] <TARGET> [SOURCE]"
+      },
+      {
+        "command": "repair-gpt",
+        "summary": "Repair the GPT of a disk or an image",
+        "help": "Usage: bonk repair-gpt [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "backup",
+        "summary": "Copy a whole disk, or the disc in an optical drive, to an image file, writing nothing to it",
+        "help": "Usage: bonk backup [OPTIONS] <TARGET> <FILE>"
+      },
+      {
+        "command": "format",
+        "summary": "Return a disk to storage use: table, partition, filesystem",
+        "help": "Usage: bonk format [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "hash",
+        "summary": "Hashes of an image file, to compare with those its publisher lists",
+        "help": "Usage: bonk hash [OPTIONS] <FILE>"
+      },
+      {
+        "command": "vault",
+        "summary": "Disk carrying several ISO images: prepare, list, add, remove, update",
+        "help": "Usage: bonk vault [OPTIONS] <COMMAND>"
+      },
+      {
+        "command": "vault init",
+        "summary": "Prepare a disk to carry several ISO images: exFAT data partition and EFI boot partition, started in BIOS and UEFI with Secure Boot off. Erases everything",
+        "help": "Usage: bonk vault init [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "vault list",
+        "summary": "ISO images on a vault (read-only)",
+        "help": "Usage: bonk vault list [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "vault add",
+        "summary": "Copy an ISO to the vault, in one piece, after checking the vault menu can start it; reads it back",
+        "help": "Usage: bonk vault add [OPTIONS] <TARGET> [ISO]"
+      },
+      {
+        "command": "vault remove",
+        "summary": "Remove an ISO from the vault, by its name",
+        "help": "Usage: bonk vault remove [OPTIONS] <TARGET> <NAME>"
+      },
+      {
+        "command": "vault update",
+        "summary": "Replace GRUB and the vault menu with those of the signed catalog when they differ; ISO images stay",
+        "help": "Usage: bonk vault update [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "debug",
+        "summary": "Low-level disk view, read-only: system sources, step-by-step filter, partition tables",
+        "help": "Usage: bonk debug [OPTIONS] <COMMAND>"
+      },
+      {
+        "command": "debug sources",
+        "summary": "Each system source read by the enumeration, with its duration (and its content with --content)",
+        "help": "Usage: bonk debug sources [OPTIONS]"
+      },
+      {
+        "command": "debug filter",
+        "summary": "Replay the safety filter on a disk, rule by rule, with the facts read",
+        "help": "Usage: bonk debug filter [OPTIONS] <TARGET>"
+      },
+      {
+        "command": "debug layout",
+        "summary": "Decode the MBR, primary and backup GPT of an image, and list the anomalies",
+        "help": "Usage: bonk debug layout [OPTIONS] <IMAGE>"
+      },
+      {
+        "command": "debug hexdump",
+        "summary": "Raw bytes of an image, in lines of 16",
+        "help": "Usage: bonk debug hexdump [OPTIONS] <IMAGE>"
+      },
+      {
+        "command": "explain",
+        "summary": "Explain an error code (`bonk explain E1003`) or list all codes",
+        "help": "Usage: bonk explain [OPTIONS] [CODE]"
+      },
+      {
+        "command": "config",
+        "summary": "Persistent settings: list, get, set, reset",
+        "help": "Usage: bonk config [OPTIONS] <COMMAND>"
+      },
+      {
+        "command": "config list",
+        "summary": "List the settings with their effective value and its origin",
+        "help": "Usage: bonk config list [OPTIONS]"
+      },
+      {
+        "command": "config get",
+        "summary": "Effective value of a setting",
+        "help": "Usage: bonk config get [OPTIONS] <KEY>"
+      },
+      {
+        "command": "config set",
+        "summary": "Set a value in the configuration file; without VALUE, one line is read from standard input",
+        "help": "Usage: bonk config set [OPTIONS] <KEY> [VALUE]"
+      },
+      {
+        "command": "config reset",
+        "summary": "Restore a setting (or all) to its default value",
+        "help": "Usage: bonk config reset [OPTIONS] [KEY]"
+      },
+      {
+        "command": "cache",
+        "summary": "Downloaded images: list and cleanup",
+        "help": "Usage: bonk cache [OPTIONS] <COMMAND>"
+      },
+      {
+        "command": "cache list",
+        "summary": "List the kept images, incomplete downloads included",
+        "help": "Usage: bonk cache list [OPTIONS]"
+      },
+      {
+        "command": "cache clean",
+        "summary": "Remove the kept images, or only the one with the given hash; an address is downloaded again on the next write",
+        "help": "Usage: bonk cache clean [OPTIONS] [SHA256]"
+      },
+      {
+        "command": "schema",
+        "summary": "JSON Schema of a command's JSON output or of a service event",
+        "help": "Usage: bonk schema [OPTIONS] [NAME]"
+      },
+      {
+        "command": "completions",
+        "summary": "Shell completions: bash, zsh, fish, powershell, elvish",
+        "help": "Usage: bonk completions [OPTIONS] <SHELL>"
+      }
+    ],
+    "refused": [
+      {
+        "command": "catalog"
+      },
+      {
+        "command": "network"
+      },
+      {
+        "command": "capabilities"
+      },
+      {
+        "command": "diagnose"
+      },
+      {
+        "command": "burn"
+      },
+      {
+        "command": "serve"
+      },
+      {
+        "command": "gui"
+      }
+    ],
+    "errors": [
+      {
+        "code": "E0001",
+        "title": "Invalid argument value",
+        "causes": [
+          "a number, offset or length outside the accepted limits"
+        ],
+        "remedy": "Read the command help (`bonk <command> --help`) and correct the value.",
+        "exit_code": 2
+      },
+      {
+        "code": "E1001",
+        "title": "Disk detection failed",
+        "causes": [
+          "a system source is unreadable (mount points, udev database, disk list)",
+          "udev database missing (minimal container, system without udev)"
+        ],
+        "remedy": "Run `bonk debug sources` to see which read fails, then `bonk diagnose` for a full report. Bonk offers nothing rather than guess.",
+        "exit_code": 1
+      },
+      {
+        "code": "E1002",
+        "title": "Disk detection is not available on this system",
+        "causes": [
+          "enumeration does not exist on this system in this version"
+        ],
+        "remedy": "Use a Linux, FreeBSD, Windows or macOS host, or replay a capture with `--fixture`; on Android, run Bonk through termux-usb.",
+        "exit_code": 1
+      },
+      {
+        "code": "E1003",
+        "title": "Disk not found",
+        "causes": [
+          "the identifier or path matches no detected disk",
+          "the disk was unplugged, or its identifier changed"
+        ],
+        "remedy": "List the identifiers with `bonk list --all` and try again.",
+        "exit_code": 1
+      },
+      {
+        "code": "E1004",
+        "title": "Raw disk read failed",
+        "causes": [
+          "the path is neither an image nor a disk",
+          "permission denied, or a system without raw access"
+        ],
+        "remedy": "Check the target with `bonk list --all`, accept the system authorization, or copy the start of the disk into an image.",
+        "exit_code": 1
+      },
+      {
+        "code": "E2001",
+        "title": "Target refused by the safety filter",
+        "causes": [
+          "the disk holds the system, the active ESP, a swap space or a mount outside user paths",
+          "the disk is a RAID, LVM or ZFS member, or holds a stacked volume",
+          "the disk is internal or virtual and the matching option is not set"
+        ],
+        "remedy": "See the reasons with `bonk debug filter <disk>`. A forbidden disk can never be written; unmount a manual mount or choose another disk.",
+        "exit_code": 3
+      },
+      {
+        "code": "E2002",
+        "title": "The disk identity changed before writing",
+        "causes": [
+          "the disk was unplugged and another plugged in at the same location",
+          "the serial number or the size no longer match"
+        ],
+        "remedy": "List the disks again with `bonk list`, check the target and run again.",
+        "exit_code": 3
+      },
+      {
+        "code": "E2003",
+        "title": "Could not unmount the target partitions",
+        "causes": [
+          "a program is still using the volume",
+          "insufficient rights to unmount"
+        ],
+        "remedy": "Close the programs using the drive, unmount it by hand, then run again.",
+        "exit_code": 1
+      },
+      {
+        "code": "E2004",
+        "title": "Confirmation required",
+        "causes": [
+          "a write without `--yes` or `--force`: Bonk never asks a question"
+        ],
+        "remedy": "First describe the operation with `--dry-run`, then run again with `--yes` or `--force`.",
+        "exit_code": 2
+      },
+      {
+        "code": "E2005",
+        "title": "Confirmation required for an internal disk",
+        "causes": [
+          "a write to an internal disk without `--force`: `--yes` is not enough"
+        ],
+        "remedy": "Check the target with `bonk info <disk>`: all its data will be lost. Run again with `--force` to confirm.",
+        "exit_code": 2
+      },
+      {
+        "code": "E2006",
+        "title": "The disc cannot be burned",
+        "causes": [
+          "no disc in the drive",
+          "a pressed disc, or a kind of disc Bonk does not burn",
+          "the disc is already written",
+          "a rewritable disc holds data and `--erase` is not given",
+          "the drive failed a command while its disc was read, before any write"
+        ],
+        "remedy": "Insert a blank disc of a kind the drive records, or add `--erase` for a rewritable disc that holds data, then run again.",
+        "exit_code": 3
+      },
+      {
+        "code": "E3001",
+        "title": "Image unreadable",
+        "causes": [
+          "file missing, insufficient rights, or not a regular file"
+        ],
+        "remedy": "Check the path and the file permissions.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3002",
+        "title": "Image format not supported",
+        "causes": [
+          "differencing VHD, which holds only the changes to another disk",
+          "VHDX that was not closed, or that holds only the changes to another disk",
+          "vmdk disk split over several files or backed by another disk, or the text descriptor of one",
+          "qcow2 disk that is encrypted, backed by another disk, or keeps its data in another file",
+          "zip archive that is encrypted, split, packed by another method than deflate, or holds several images",
+          "7z archive that is encrypted, or packed by another method than LZMA, LZMA2 or copy",
+          "Windows install.esd with solid resources over 4 GiB"
+        ],
+        "remedy": "Decompress the image with a system tool, or provide it as .img, .iso, .gz, .xz, .zst, .bz2, .zip, .7z, .vhd, .vhdx, .qcow2 or .vmdk; for a zip or 7z archive of several files, name the image with --entry. For a Windows install.esd over 4 GiB: Microsoft's ISO of the same Windows.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3003",
+        "title": "The image is larger than the target",
+        "causes": [
+          "the decompressed image exceeds the size of the target disk or image"
+        ],
+        "remedy": "Choose a larger drive. Nothing is written past the end of the drive.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3004",
+        "title": "Decompression failed",
+        "causes": [
+          "truncated or corrupt compressed file"
+        ],
+        "remedy": "Download the image again and check its hash before retrying.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3005",
+        "title": "The image hash does not match",
+        "causes": [
+          "corrupt or incomplete download",
+          "modified image, or a hash from another version"
+        ],
+        "remedy": "Download the image again from the publisher's site and take its official hash again. Nothing was written.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3006",
+        "title": "The image would not boot if written as is",
+        "causes": [
+          "ISO without disk boot, like Windows installation ISOs",
+          "the file is not a disk image"
+        ],
+        "remedy": "Use an image intended for a USB drive. To write these bytes anyway: --mode raw. Nothing was written.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3007",
+        "title": "The image is shorter than it declares",
+        "causes": [
+          "interrupted download"
+        ],
+        "remedy": "Download the image again and check its hash (--sha256). To write these bytes anyway: --mode raw. Nothing was written.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3008",
+        "title": "The image download failed",
+        "causes": [
+          "network down or server unavailable",
+          "proxy or Tor not answering, or network closed: nothing goes out around them",
+          "wrong address, or not https://",
+          "cache directory full or not writable"
+        ],
+        "remedy": "Check the route with `bonk network check`, then run the same command again: the download resumes where it stopped. Nothing was written to the drive.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3009",
+        "title": "The image catalog is unavailable or refused",
+        "causes": [
+          "network down, and no saved copy",
+          "proxy or Tor not answering, and no saved copy: the catalog is never fetched around them",
+          "signature that does not match: altered file, or wrong address",
+          "expired catalog: publishing has stopped",
+          "catalog older than the one already seen, or format newer than this version of Bonk"
+        ],
+        "remedy": "Check the route with `bonk network check`, try again later, or update Bonk. A local file or an address with --sha256 still works without the catalog.",
+        "exit_code": 6
+      },
+      {
+        "code": "E3010",
+        "title": "The catalog server was not reached through the chosen route",
+        "causes": [
+          "proxy stopped, unreachable, or refusing its login",
+          "https:// proxy that does not answer in TLS, or whose certificate is not trusted: use http:// if it only takes plain CONNECT",
+          "network closed: configuration unreadable, so its proxy is unknown",
+          "network down or server unavailable"
+        ],
+        "remedy": "Check the route `bonk network check` shows, the proxy address and login (`bonk config get proxy`), and that the proxy runs.",
+        "exit_code": 6
+      },
+      {
+        "code": "E4001",
+        "title": "Write failed",
+        "causes": [
+          "drive I/O error (faulty drive, unplugged during the write)"
+        ],
+        "remedy": "The drive is in an undetermined state: write it again entirely, on another drive if the error returns.",
+        "exit_code": 1
+      },
+      {
+        "code": "E4002",
+        "title": "Verification after writing failed",
+        "causes": [
+          "the bytes read back do not match the image: faulty drive or partial write",
+          "a card reader, hub or USB link that misplaces or alters data, sometimes only once"
+        ],
+        "remedy": "Write the image again; if the error returns, use another card reader or USB port, then another drive.",
+        "exit_code": 4
+      },
+      {
+        "code": "E4003",
+        "title": "Operation cancelled",
+        "causes": [
+          "cancellation requested (Ctrl+C or a cancel request)"
+        ],
+        "remedy": "The drive is partially written and not bootable: run the full write again.",
+        "exit_code": 5
+      },
+      {
+        "code": "E4004",
+        "title": "Opening the disk was refused",
+        "causes": [
+          "system authorization refused or cancelled",
+          "no polkit agent in the session, or UDisks2 service missing"
+        ],
+        "remedy": "Accept the system authorization when it appears. Without a polkit agent (SSH) or without UDisks2: run the command again with `sudo`.",
+        "exit_code": 1
+      },
+      {
+        "code": "E4005",
+        "title": "GPT repair failed",
+        "causes": [
+          "no valid GPT header can serve as a model",
+          "the drive is too small for the table",
+          "the repaired table did not read back: the drive does not keep what is written at its end (failing or counterfeit drive)"
+        ],
+        "remedy": "Inspect the drive with `bonk debug layout` and write the image again if needed.",
+        "exit_code": 1
+      },
+      {
+        "code": "E4006",
+        "title": "Reading the drive failed",
+        "causes": [
+          "drive I/O error (faulty drive or reader, unplugged during the read)"
+        ],
+        "remedy": "Nothing was written to the drive and the partial image file was removed: plug the drive into another port or reader and run the backup again.",
+        "exit_code": 1
+      },
+      {
+        "code": "E5001",
+        "title": "Invalid log setting",
+        "causes": [
+          "malformed `BONK_LOG` value (unknown component or level)"
+        ],
+        "remedy": "Use `component=level` with a component among cli, gui, hal, io, write, net, render and a level among off, error, warn, info, debug, trace.",
+        "exit_code": 2
+      },
+      {
+        "code": "E5002",
+        "title": "Invalid configuration",
+        "causes": [
+          "unknown key, refused value, or unreadable configuration file"
+        ],
+        "remedy": "List the keys with `bonk config list`; `bonk config reset` restores the defaults.",
+        "exit_code": 2
+      },
+      {
+        "code": "E5003",
+        "title": "The window could not be opened",
+        "causes": [
+          "no graphical display (SSH, server)",
+          "no usable renderer, not even software"
+        ],
+        "remedy": "Use the command line or the service (`bonk serve`), which need no display.",
+        "exit_code": 1
+      },
+      {
+        "code": "E5004",
+        "title": "Could not write the output",
+        "causes": [
+          "output closed (broken pipe), disk full, output file already exists",
+          "configuration file or its folder not writable"
+        ],
+        "remedy": "Check the output destination; `--output` never overwrites an existing file.",
+        "exit_code": 1
+      },
+      {
+        "code": "E5005",
+        "title": "Invalid enumeration capture",
+        "causes": [
+          "the file given to `--fixture` is not a capture produced by `diagnose --capture`"
+        ],
+        "remedy": "Produce the capture with `bonk diagnose --capture` on the machine to analyze.",
+        "exit_code": 2
+      },
+      {
+        "code": "E5006",
+        "title": "Log file unusable",
+        "causes": [
+          "`--log-file` names a path that cannot be written"
+        ],
+        "remedy": "Choose a path in a writable directory.",
+        "exit_code": 1
+      },
+      {
+        "code": "E6001",
+        "title": "Invalid service request",
+        "causes": [
+          "a line that is not JSON, an unknown method or invalid parameters"
+        ],
+        "remedy": "See `bonk schema serve` for the request and response format.",
+        "exit_code": 1
+      },
+      {
+        "code": "E7001",
+        "title": "Format failed",
+        "causes": [
+          "drive too small or too large for the requested table or filesystem",
+          "write error, or read-back different from what was written",
+          "system tool failure"
+        ],
+        "remedy": "See `bonk format --dry-run`: it says what would be done, writing nothing. Another `--fs` or `--table` may fit.",
+        "exit_code": 1
+      },
+      {
+        "code": "E7002",
+        "title": "Filesystem unavailable on this host",
+        "causes": [
+          "NTFS and ext4 go through system tools: the tool or service is missing",
+          "`--simulate`: only FAT32 and exFAT can be written to an image file"
+        ],
+        "remedy": "See `bonk capabilities`. Install the named tool, or choose `--fs fat32` or `--fs exfat`, written by Bonk itself.",
+        "exit_code": 1
+      },
+      {
+        "code": "E7003",
+        "title": "No readable Bonk vault on this disk",
+        "causes": [
+          "the disk was not prepared by `bonk vault init`",
+          "the first partition is not exFAT labelled BonkVault, or the second is not an EFI system partition",
+          "the exFAT volume is damaged"
+        ],
+        "remedy": "Prepare the disk with `bonk vault init`, which erases it. A damaged volume can be checked by the system's exFAT tool first.",
+        "exit_code": 1
+      },
+      {
+        "code": "E7004",
+        "title": "This ISO cannot start from the vault",
+        "causes": [
+          "not an ISO 9660 image",
+          "not a family the vault starts (`bonk info <iso>` names the family of an ISO)",
+          "a name not ending in .iso: the vault menu would not list it"
+        ],
+        "remedy": "Write the image on its own drive with `bonk write`.",
+        "exit_code": 2
+      },
+      {
+        "code": "E7005",
+        "title": "Not enough room on the vault",
+        "causes": [
+          "no free contiguous space as large as the ISO: a live system needs it in one piece",
+          "the vault's root directory is full"
+        ],
+        "remedy": "Remove an ISO with `bonk vault remove`, or prepare a larger drive.",
+        "exit_code": 1
+      },
+      {
+        "code": "E7006",
+        "title": "ISO name already on the vault, or not on it",
+        "causes": [
+          "`bonk vault add`: an ISO of the same name, case aside, is already there",
+          "`bonk vault remove`: no ISO of that name at the root of the vault"
+        ],
+        "remedy": "List the vault with `bonk vault list`.",
+        "exit_code": 2
+      }
+    ]
+  },
+  "examples": {
+    "schema_version": 1,
+    "bonk": "0.1.17",
+    "commands": [
+      {
+        "command": "list",
+        "machine": "linux-laptop",
+        "run": "bonk list",
+        "transcript": "$ bonk list\nID                              PATH          MODEL          SIZE     BUS  STATE\nmmc-SC64G_0x8a3f21c4            /dev/mmcblk0  SC64G          63.8 GB  sd   offered\nusb-SanDisk_Ultra_4C530001-0:0  /dev/sda      SanDisk Ultra  30.7 GB  usb  offered",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "info",
+        "machine": "linux-laptop",
+        "run": "bonk info linux.iso",
+        "transcript": "$ bonk info linux.iso\nImage: hybrid ISO (BIOS, UEFI, El Torito)\n  Source: linux.iso (raw)\n  Route: written as is",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "disk list",
+        "machine": "windows-laptop",
+        "run": "bonk disk list",
+        "transcript": "$ bonk disk list\nID            PATH                MODEL          SIZE     BUS  STATE\nusb-4C530001  \\\\.\\PhysicalDrive1  SanDisk Ultra  30.7 GB  usb  offered",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "disk info",
+        "machine": "linux-laptop",
+        "run": "bonk disk info usb-SanDisk_Ultra_4C530001-0:0",
+        "transcript": "$ bonk disk info usb-SanDisk_Ultra_4C530001-0:0\nModel                  SanDisk Ultra\nIdentifier             usb-SanDisk_Ultra_4C530001-0:0\nPath                   /dev/sda\nSerial                 4C530001\nSize                   30.7 GB (30752636928 bytes)\nBus                    usb\nKind                   physical\nSystem removable flag  yes\nState                  offered\nPartitions:\n  /dev/sda1  30.7 GB  vfat  label: USBKEY  mounted on /media/alice/USBKEY",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "disk write",
+        "machine": "linux-laptop",
+        "run": "bonk disk write usb-SanDisk_Ultra_4C530001-0:0 linux.iso --dry-run",
+        "transcript": "$ bonk disk write usb-SanDisk_Ultra_4C530001-0:0 linux.iso --dry-run\nPlan (nothing is written):\n  Target: disk usb-SanDisk_Ultra_4C530001-0:0 (/dev/sda)\n  Source: linux.iso (raw, 1.8 MB)\n  Image: hybrid ISO (BIOS, UEFI, El Torito)\n  Route: written as is\n  Unmount: /media/alice/USBKEY\n  Steps: unmount, write, flush, verify, reread_table",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "disk verify",
+        "machine": "linux-laptop",
+        "run": "bonk disk verify --simulate linux.iso linux.iso",
+        "transcript": "$ bonk disk verify --simulate linux.iso linux.iso\nVerification passed: 1.8 MB identical to the image (image linux.iso)\n  SHA-256: 188cfb24c7747415baf84b164d7270b74132e69047c693d128dec94c25e01357",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "write",
+        "machine": "linux-laptop",
+        "run": "bonk write --simulate key.img linux.iso --yes",
+        "transcript": "$ bonk write --simulate key.img linux.iso --yes\nWrite finished: 1.8 MB in 0.0 s (381.7 MB/s)\n  Target: image key.img\n  Source: linux.iso (raw)\n  Image: hybrid ISO (BIOS, UEFI, El Torito)\n  SHA-256: 188cfb24c7747415baf84b164d7270b74132e69047c693d128dec94c25e01357\n  Verification: passed, read back 1.8 MB in 0.0 s (528.1 MB/s)\n  GPT: kept as published, as an ISO",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "verify",
+        "machine": "linux-laptop",
+        "run": "bonk verify --simulate linux.iso linux.iso",
+        "transcript": "$ bonk verify --simulate linux.iso linux.iso\nVerification passed: 1.8 MB identical to the image (image linux.iso)\n  SHA-256: 188cfb24c7747415baf84b164d7270b74132e69047c693d128dec94c25e01357",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "format",
+        "machine": "linux-laptop",
+        "run": "bonk format usb-SanDisk_Ultra_4C530001-0:0 --dry-run",
+        "transcript": "$ bonk format usb-SanDisk_Ultra_4C530001-0:0 --dry-run\nPlan (nothing is written): disk usb-SanDisk_Ultra_4C530001-0:0 (/dev/sda): 30.7 GB\n  Table: gpt, filesystem: fat32 (default)\n  Limit: a file of 4 GiB or more does not fit; to store one, --fs exfat\n  Unmount: /media/alice/USBKEY",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "hash",
+        "machine": "linux-laptop",
+        "run": "bonk hash linux.iso",
+        "transcript": "$ bonk hash linux.iso\nHashes of linux.iso (1.8 MB)\n  sha256  188cfb24c7747415baf84b164d7270b74132e69047c693d128dec94c25e01357\n  sha512  b9e968550e16cc7d63e2c47852d68366af15a7068f1c1ea4968647a73bf19bab65292def17d51a6f5c7c00132902743deffa5b16e73aaf7049cbb9a8c417e248\n  sha1    514d0abcfddeb863d0980b75651d5f3c55ace981\n  md5     be8456473fca9369fe4199028420109a\n  sha1 and md5 can be forged: they tell a damaged download, never a replaced one",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "vault init",
+        "machine": "linux-laptop",
+        "run": "bonk vault init usb-SanDisk_Ultra_4C530001-0:0 --dry-run",
+        "transcript": "$ bonk vault init usb-SanDisk_Ultra_4C530001-0:0 --dry-run\nPlan (nothing is written): disk usb-SanDisk_Ultra_4C530001-0:0 (/dev/sda)\n  Table: mbr\n  Partition 1: BonkVault, exFAT, 30.6 GB: copy the ISO images here\n  Partition 2: BONKEFI, FAT32, EFI system partition, 67.1 MB\n  Unmount: /media/alice/USBKEY\n  Start: turn Secure Boot off in the PC settings; on Windows with BitLocker, suspend it first",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "debug layout",
+        "machine": "linux-laptop",
+        "run": "bonk debug layout linux.iso",
+        "transcript": "$ bonk debug layout linux.iso\nImage: linux.iso (1880064 bytes, logical sector of 512 bytes)\nMBR: 55 AA signature yes, GPT protection: no\n  entry 1: type 0x17 (bootable)  start 0  2048 sectors\n  entry 2: type 0xEF  start 2048  1024 sectors\nGPT: none\nFindings: none",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "debug hexdump",
+        "machine": "linux-laptop",
+        "run": "bonk debug hexdump --len 64 linux.iso",
+        "transcript": "$ bonk debug hexdump --len 64 linux.iso\n00000000  eb fe 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n00000010  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n00000020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n00000030  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "explain",
+        "machine": "linux-laptop",
+        "run": "bonk explain E1003",
+        "transcript": "$ bonk explain E1003\nE1003: Disk not found\nExit code: 1\nLikely causes:\n  - the identifier or path matches no detected disk\n  - the disk was unplugged, or its identifier changed\nRemedy: List the identifiers with `bonk list --all` and try again.",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "config list",
+        "machine": "linux-laptop",
+        "run": "bonk config list",
+        "transcript": "$ bonk config list\nlang                  auto  (default)\ntheme                 auto  (default)\nlog.format            text  (default)\nview.show_internal    false  (default)\nview.show_all         false  (default)\nview.allow_virtual    false  (default)\nnetwork.offline       false  (default)\nnetwork.incognito     false  (default)\nproxy                   (default)\nnetwork.proxy_paused  false  (default)\nnotifications         true  (default)",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "config get",
+        "machine": "linux-laptop",
+        "run": "bonk config get lang",
+        "transcript": "$ bonk config get lang\nauto",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "config set",
+        "machine": "linux-laptop",
+        "run": "bonk config set theme dark\nbonk config get theme",
+        "transcript": "$ bonk config set theme dark\ntheme = dark\n$ bonk config get theme\ndark",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "config reset",
+        "machine": "linux-laptop",
+        "run": "bonk config set theme dark\nbonk config reset theme",
+        "transcript": "$ bonk config set theme dark\ntheme = dark\n$ bonk config reset theme\nSettings restored to their default values.",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "cache list",
+        "machine": "linux-laptop",
+        "run": "bonk cache list",
+        "transcript": "$ bonk cache list\nCache: 0 B in /work/.cache/bonk",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "command": "cache clean",
+        "machine": "linux-laptop",
+        "run": "bonk cache clean",
+        "transcript": "$ bonk cache clean\nRemoved: 0 B",
+        "exit_code": 0,
+        "ending": "exit"
+      }
+    ],
+    "machines": [
+      {
+        "machine": "freebsd-desktop",
+        "run": "bonk list --all",
+        "transcript": "$ bonk list --all\nID                PATH       MODEL                      SIZE      BUS      STATE\nunknown-S62ANJ0R  /dev/ada0  Samsung SSD 870 EVO 500GB  500.1 GB  unknown  forbidden: active EFI partition (/dev/ada0p1); /dev/ada0p1 mounted on /boot/efi; system volume (/dev/ada0p2); /dev/ada0p2 mounted on /\nusb-4C530001      /dev/da0   SanDisk Ultra              30.7 GB   usb      offered",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "machine": "linux-faulty",
+        "run": "bonk list --all",
+        "transcript": "$ bonk list --all\nID                                        PATH          MODEL                    SIZE      BUS   STATE\nnvme-INTEL_SSDPEKKW256G8_BTHH8142         /dev/nvme0n1  INTEL SSDPEKKW256G8      256.0 GB  nvme  forbidden: system volume (/dev/nvme0n1p1); /dev/nvme0n1p1 mounted on /\nusb-Generic_Flash_Disk_TINY0001-0:0       /dev/sda      Generic Flash Disk       524.2 KB  usb   offered\nusb-Generic-_SD_MMC_EMPTY002-0:0          /dev/sdb      Generic- SD/MMC          0 B       usb   hidden (no medium: 0 bytes)\nusb-Samsung_Portable_SSD_T7_S6TJNS0R-0:0  /dev/sdc      Samsung Portable SSD T7  1.0 TB    usb   forbidden: /dev/sdc1 mounted on /srv/backup",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "machine": "linux-laptop",
+        "run": "bonk list --all",
+        "transcript": "$ bonk list --all\nID                                 PATH          MODEL                SIZE      BUS   STATE\nmmc-SC64G_0x8a3f21c4               /dev/mmcblk0  SC64G                63.8 GB   sd    offered\nnvme-KBG50ZNV512G_KIOXIA_72UPE0A1  /dev/nvme0n1  KBG50ZNV512G KIOXIA  512.1 GB  nvme  forbidden: active EFI partition (/dev/nvme0n1p1); /dev/nvme0n1p1 mounted on /boot/efi; system volume (/dev/nvme0n1p2); /dev/nvme0n1p2 mounted on /; swap space (/dev/nvme0n1p3)\nusb-SanDisk_Ultra_4C530001-0:0     /dev/sda      SanDisk Ultra        30.7 GB   usb   offered",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "machine": "linux-server",
+        "run": "bonk list --all",
+        "transcript": "$ bonk list --all\nID                                          PATH      MODEL                      SIZE      BUS   STATE\nata-Samsung_SSD_870_EVO_500GB_S62ANJ0R      /dev/sda  ATA Samsung SSD 870        480.1 GB  sata  forbidden: system volume (/dev/sda1); /dev/sda1 mounted on /\nata-WDC_WD40EFRX-68N32N0_WD-WCC7K1          /dev/sdb  ATA WDC WD40EFRX           4.0 TB    sata  forbidden: /dev/sdb1 is an aggregate member (LVM2_member); /dev/sdb1 used by dm-0\nata-ST2000DM008-2FR102_ZFL7K2               /dev/sdc  ATA ST2000DM008            2.0 TB    sata  hidden (internal bus; --show-internal to show it)\nusb-Kingston_DataTraveler_3.0_E0D55EA5-0:0  /dev/sdd  Kingston DataTraveler 3.0  15.5 GB   usb   offered",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "machine": "macos-laptop",
+        "run": "bonk list --all",
+        "transcript": "$ bonk list --all\nID                                   PATH        MODEL              SIZE      BUS   STATE\nnvme-APPLE_SSD_AP0512Q-500277792768  /dev/disk0  APPLE SSD AP0512Q  500.2 GB  nvme  forbidden: system volume (/dev/disk0s2); /dev/disk0s2 mounted on /\nusb-4C530001                         /dev/disk4  Ultra              30.7 GB   usb   offered",
+        "exit_code": 0,
+        "ending": "exit"
+      },
+      {
+        "machine": "windows-laptop",
+        "run": "bonk list --all",
+        "transcript": "$ bonk list --all\nID             PATH                MODEL            SIZE      BUS   STATE\nnvme-S64DNX0T  \\\\.\\PhysicalDrive0  Samsung SSD 980  500.1 GB  nvme  forbidden: active EFI partition (\\\\.\\PhysicalDrive0\\Partition1); system volume (\\\\.\\PhysicalDrive0\\Partition3); \\\\.\\PhysicalDrive0\\Partition3 mounted on C:\\\nusb-4C530001   \\\\.\\PhysicalDrive1  SanDisk Ultra    30.7 GB   usb   offered",
+        "exit_code": 0,
+        "ending": "exit"
+      }
+    ]
+  },
+  "changes": {
+    "schema_version": 1,
+    "page": 1,
+    "pages": 1,
+    "publications": [
+      {
+        "sequence": 1798598874,
+        "changes": [
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16325 minimal",
+            "arch": "x86_64",
+            "before": "26.05.16309",
+            "after": "26.05.16325",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16325.404a3a3e461a/nixos-minimal-26.05.16325.404a3a3e461a-x86_64-linux.iso",
+            "sha256": "e55016c6982a576521be72eb2b993166425af21f76e7b96599c86598cb32408d"
+          },
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16325 minimal",
+            "arch": "aarch64",
+            "before": "26.05.16309",
+            "after": "26.05.16325",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16325.404a3a3e461a/nixos-minimal-26.05.16325.404a3a3e461a-aarch64-linux.iso",
+            "sha256": "38eb000cb8c52056971d504a43069700c89f0ae8020a7004ad523d7ff6014588"
+          },
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16325 graphical",
+            "arch": "x86_64",
+            "before": "26.05.16309",
+            "after": "26.05.16325",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16325.404a3a3e461a/nixos-graphical-26.05.16325.404a3a3e461a-x86_64-linux.iso",
+            "sha256": "b08ad2021ae3351b502d12310c2937783a0336da749249d9e8968af91238884f"
+          },
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16325 graphical",
+            "arch": "aarch64",
+            "before": "26.05.16309",
+            "after": "26.05.16325",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16325.404a3a3e461a/nixos-graphical-26.05.16325.404a3a3e461a-aarch64-linux.iso",
+            "sha256": "d1f9c992aaabfbedac057eb1713caf0ec3fdc97521528bc8fe719df77362206d"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "aarch64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "sha256": "ddafce5c7ce040b227743ca4ee19b2aab0700fa3a028df19290b4a95b31c4bf3"
+          }
+        ]
+      },
+      {
+        "sequence": 1798582581,
+        "changes": [
+          {
+            "kind": "version",
+            "title": "openSUSE Tumbleweed 20261228 dvd",
+            "arch": "x86_64",
+            "before": "20261227",
+            "after": "20261228",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-DVD-x86_64-Snapshot20261228-Media.iso",
+            "sha256": "77b7276c4d6f80a3a442a80594c1d2945d845333d0ba06d7ffa0a37d43f6fbf9"
+          },
+          {
+            "kind": "version",
+            "title": "openSUSE Tumbleweed 20261228 net",
+            "arch": "x86_64",
+            "before": "20261227",
+            "after": "20261228",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-NET-x86_64-Snapshot20261228-Media.iso",
+            "sha256": "261f65f2ca56ab4ba37958fc221e573311ec408e4f4975b066a430524b3ec702"
+          },
+          {
+            "kind": "version",
+            "title": "openSUSE Tumbleweed 20261217 dvd",
+            "arch": "riscv64",
+            "before": "20261203",
+            "after": "20261217",
+            "url": "https://download.opensuse.org/ports/riscv/tumbleweed/iso/openSUSE-Tumbleweed-DVD-riscv64-Snapshot20261217-Media.iso",
+            "sha256": "b931496a66060f7344035a28e5c5634ce9841427d56da04d4e9c2dd31dae11f1"
+          },
+          {
+            "kind": "version",
+            "title": "openSUSE MicroOS 20261228 microos",
+            "arch": "x86_64",
+            "before": "20261227",
+            "after": "20261228",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-MicroOS-DVD-x86_64-Snapshot20261228-Media.iso",
+            "sha256": "e5f59966051b1a7920b4c2b3dfb96486bfcf487a21c07905bd6d1f42a499b7f7"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "aarch64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "sha256": "884e2bd802facdd9e6eb5aeaa37cf23e37961a686d1f103d93538d2afe39fa7d"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "aarch64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "sha256": "ddafce5c7ce040b227743ca4ee19b2aab0700fa3a028df19290b4a95b31c4bf3"
+          },
+          {
+            "kind": "link_down",
+            "title": "Puppy Linux 10.0.12 BookwormPup64",
+            "arch": "x86_64",
+            "url": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-bookwormpup/BookwormPup64/10.0.12/BookwormPup64_10.0.12.iso",
+            "sha256": "ae65f6e6d70a96f48bdbb291c2426f8a2fd77a73692e149e81a5eecb6fe7509f"
+          },
+          {
+            "kind": "link_down",
+            "title": "Puppy Linux 11.4 TrixiePup64 Wayland",
+            "arch": "x86_64",
+            "url": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/wayland/Trixiepup64_Wayland-11.4.iso",
+            "sha256": "0709180c7dd63fafdf9808914993f36bd94f4ae5c99528c2147f005645ffef80"
+          },
+          {
+            "kind": "link_down",
+            "title": "Puppy Linux 11.4 TrixiePup64 Legacy",
+            "arch": "x86_64",
+            "url": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/legacy/Trixiepup64_Legacy-11.4.iso",
+            "sha256": "7f4ccc40d407bfa5fd8d63d636a035cad1b20bf55b982b3f7518bcc57ba82a7f"
+          },
+          {
+            "kind": "link_back",
+            "title": "Artix Linux 20261104 plasma-openrc",
+            "arch": "x86_64",
+            "url": "https://download.artixlinux.org/iso/artix-plasma-openrc-20261104-x86_64.iso",
+            "sha256": "682fd6e5a671779e9db00a9f3b4c54b40c895decd7adcaf6d4e2b45d85d1343c"
+          },
+          {
+            "kind": "link_back",
+            "title": "Artix Linux 20261102 xfce-openrc",
+            "arch": "x86_64",
+            "url": "https://download.artixlinux.org/iso/artix-xfce-openrc-20261102-x86_64.iso",
+            "sha256": "876e3389b64ef8e801316adf9e41e9ced22c74865d4662c204f269cae1a3691a"
+          }
+        ]
+      },
+      {
+        "sequence": 1798548470,
+        "changes": [
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "aarch64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "sha256": "884e2bd802facdd9e6eb5aeaa37cf23e37961a686d1f103d93538d2afe39fa7d"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "aarch64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "sha256": "ddafce5c7ce040b227743ca4ee19b2aab0700fa3a028df19290b4a95b31c4bf3"
+          },
+          {
+            "kind": "link_down",
+            "title": "Artix Linux 20261104 plasma-openrc",
+            "arch": "x86_64",
+            "url": "https://download.artixlinux.org/iso/artix-plasma-openrc-20261104-x86_64.iso",
+            "sha256": "682fd6e5a671779e9db00a9f3b4c54b40c895decd7adcaf6d4e2b45d85d1343c"
+          },
+          {
+            "kind": "link_down",
+            "title": "Artix Linux 20261102 xfce-openrc",
+            "arch": "x86_64",
+            "url": "https://download.artixlinux.org/iso/artix-xfce-openrc-20261102-x86_64.iso",
+            "sha256": "876e3389b64ef8e801316adf9e41e9ced22c74865d4662c204f269cae1a3691a"
+          }
+        ]
+      },
+      {
+        "sequence": 1798504824,
+        "changes": [
+          {
+            "kind": "version",
+            "title": "openSUSE Tumbleweed 20261227 dvd",
+            "arch": "x86_64",
+            "before": "20261226",
+            "after": "20261227",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-DVD-x86_64-Snapshot20261227-Media.iso",
+            "sha256": "9c440d6138bdd7337b53d6134c96b807b600d11b817bb1f1f2091bfb0db53370"
+          },
+          {
+            "kind": "version",
+            "title": "openSUSE Tumbleweed 20261227 net",
+            "arch": "x86_64",
+            "before": "20261226",
+            "after": "20261227",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-NET-x86_64-Snapshot20261227-Media.iso",
+            "sha256": "c2397fd62b815e7b82183959b395ac231ddce2fab9ab8a233e734b7fc14967a4"
+          },
+          {
+            "kind": "version",
+            "title": "openSUSE MicroOS 20261227 microos",
+            "arch": "x86_64",
+            "before": "20261226",
+            "after": "20261227",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-MicroOS-DVD-x86_64-Snapshot20261227-Media.iso",
+            "sha256": "0c72b8ceef8aea253f0a0320faeaf18481c5cbf20ad3ab7087bdd8dd0103bd62"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "aarch64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "sha256": "884e2bd802facdd9e6eb5aeaa37cf23e37961a686d1f103d93538d2afe39fa7d"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "x86_64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "sha256": "abd6bfa138fd2f0e76a2c3ceeb652cac1227fd82159d2ce2e18845c8e2c3ba14"
+          },
+          {
+            "kind": "link_back",
+            "title": "NetBSD 11.1 install",
+            "arch": "x86_64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz",
+            "sha256": "eb88351ba3507862c05c1f307150b0308de0c09f62f668f3bd99058337b9204b"
+          },
+          {
+            "kind": "link_back",
+            "title": "NetBSD 11.1 install bios",
+            "arch": "x86_64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-bios-install.img.gz",
+            "sha256": "0294a220d4ee384769adaaac69d77e09f70bdb299ce3db8f5a20e27cf0dc3a78"
+          },
+          {
+            "kind": "link_back",
+            "title": "NetBSD 11.1 live",
+            "arch": "x86_64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-live.img.gz",
+            "sha256": "e0c57f3add61f489fd21c787aff5cb65d61645f2a740d6d5e810f2af2106de7e"
+          },
+          {
+            "kind": "link_back",
+            "title": "NetBSD 11.1 install",
+            "arch": "i686",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-i386-install.img.gz",
+            "sha256": "5250ae318382deadd069ac752d248251cd85f2658c1f41f3f7fcd35e11d61326"
+          },
+          {
+            "kind": "link_back",
+            "title": "NetBSD 11.1 install",
+            "arch": "aarch64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-evbarm-aarch64-install.img.gz",
+            "sha256": "0ba6683d5169c59bfa09b5c784ba3cabc4e93dab92b975c0f2dca6e68c87ad97"
+          }
+        ]
+      },
+      {
+        "sequence": 1798464227,
+        "changes": [
+          {
+            "kind": "hash",
+            "title": "DietPi Trixie Raspberry Pi 5",
+            "arch": "aarch64",
+            "url": "https://dietpi.com/downloads/images/DietPi_RPi5-ARMv8-Trixie.img.xz",
+            "sha256": "90cd6d36feebb53da82911c1f9124bff4c16a1810a755eb795003494cea872a5"
+          },
+          {
+            "kind": "hash",
+            "title": "DietPi Trixie Raspberry Pi 2 to 4",
+            "arch": "aarch64",
+            "url": "https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie.img.xz",
+            "sha256": "a4132df42c4758b79a388ebe2ece1dc9542f27182ad2f029e4e6362bc1d5372a"
+          },
+          {
+            "kind": "link_down",
+            "title": "NetBSD 11.1 install",
+            "arch": "x86_64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz",
+            "sha256": "eb88351ba3507862c05c1f307150b0308de0c09f62f668f3bd99058337b9204b"
+          },
+          {
+            "kind": "link_down",
+            "title": "NetBSD 11.1 install bios",
+            "arch": "x86_64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-bios-install.img.gz",
+            "sha256": "0294a220d4ee384769adaaac69d77e09f70bdb299ce3db8f5a20e27cf0dc3a78"
+          },
+          {
+            "kind": "link_down",
+            "title": "NetBSD 11.1 live",
+            "arch": "x86_64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-live.img.gz",
+            "sha256": "e0c57f3add61f489fd21c787aff5cb65d61645f2a740d6d5e810f2af2106de7e"
+          },
+          {
+            "kind": "link_down",
+            "title": "NetBSD 11.1 install",
+            "arch": "i686",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-i386-install.img.gz",
+            "sha256": "5250ae318382deadd069ac752d248251cd85f2658c1f41f3f7fcd35e11d61326"
+          },
+          {
+            "kind": "link_down",
+            "title": "NetBSD 11.1 install",
+            "arch": "aarch64",
+            "url": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-evbarm-aarch64-install.img.gz",
+            "sha256": "0ba6683d5169c59bfa09b5c784ba3cabc4e93dab92b975c0f2dca6e68c87ad97"
+          },
+          {
+            "kind": "link_back",
+            "title": "Clonezilla Live 3.3.5-12 stable",
+            "arch": "x86_64",
+            "url": "https://downloads.sourceforge.net/clonezilla/clonezilla-live-3.3.5-12-amd64.iso",
+            "sha256": "d8f41acfa1cd7c97e6f1d6a661aaa5cfe951066667f3913a326993d1640a4a1c"
+          }
+        ]
+      },
+      {
+        "sequence": 1798450965,
+        "changes": [
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16309 minimal",
+            "arch": "x86_64",
+            "before": "26.05.16276",
+            "after": "26.05.16309",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16309.505a3d0ea1cf/nixos-minimal-26.05.16309.505a3d0ea1cf-x86_64-linux.iso",
+            "sha256": "fd31499e58eaf414a982125668a7f57a2889a80e473776b93e8a0aa90cf07adc"
+          },
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16309 minimal",
+            "arch": "aarch64",
+            "before": "26.05.16276",
+            "after": "26.05.16309",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16309.505a3d0ea1cf/nixos-minimal-26.05.16309.505a3d0ea1cf-aarch64-linux.iso",
+            "sha256": "0d7d3c31a07c1797ae05c51b89e639542fca0fe12d6288d142b174449f631a65"
+          },
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16309 graphical",
+            "arch": "x86_64",
+            "before": "26.05.16276",
+            "after": "26.05.16309",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16309.505a3d0ea1cf/nixos-graphical-26.05.16309.505a3d0ea1cf-x86_64-linux.iso",
+            "sha256": "de38219071aef04b4c612a1c72fdd5fbfa29fa8a956ae0bb6a2b1a595cc436cf"
+          },
+          {
+            "kind": "version",
+            "title": "NixOS 26.05.16309 graphical",
+            "arch": "aarch64",
+            "before": "26.05.16276",
+            "after": "26.05.16309",
+            "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.16309.505a3d0ea1cf/nixos-graphical-26.05.16309.505a3d0ea1cf-aarch64-linux.iso",
+            "sha256": "bd86c7be0466bbfe07821da4462cd9b5f541caaae3a1e905c182bbabc1b0213d"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "x86_64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "sha256": "abd6bfa138fd2f0e76a2c3ceeb652cac1227fd82159d2ce2e18845c8e2c3ba14"
+          }
+        ]
+      },
+      {
+        "sequence": 1798424060,
+        "changes": [
+          {
+            "kind": "version",
+            "title": "Gentoo 20261227 minimal",
+            "arch": "x86_64",
+            "before": "20261220",
+            "after": "20261227",
+            "url": "https://distfiles.gentoo.org/releases/amd64/autobuilds/20261227T170109Z/install-amd64-minimal-20261227T170109Z.iso",
+            "sha256": "30fe6d40c9ee90a1c5657af77f55cb2b9703c771ac3557c4f61dcd478c75b9c9"
+          },
+          {
+            "kind": "link_down",
+            "title": "Clonezilla Live 3.3.5-12 stable",
+            "arch": "x86_64",
+            "url": "https://downloads.sourceforge.net/clonezilla/clonezilla-live-3.3.5-12-amd64.iso",
+            "sha256": "d8f41acfa1cd7c97e6f1d6a661aaa5cfe951066667f3913a326993d1640a4a1c"
+          }
+        ]
+      },
+      {
+        "sequence": 1798404437,
+        "changes": [
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "aarch64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "sha256": "ddafce5c7ce040b227743ca4ee19b2aab0700fa3a028df19290b4a95b31c4bf3"
+          }
+        ]
+      },
+      {
+        "sequence": 1798402967,
+        "changes": [
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "link_back",
+            "title": "Clonezilla Live 3.3.5-12 stable",
+            "arch": "x86_64",
+            "url": "https://downloads.sourceforge.net/clonezilla/clonezilla-live-3.3.5-12-amd64.iso",
+            "sha256": "d8f41acfa1cd7c97e6f1d6a661aaa5cfe951066667f3913a326993d1640a4a1c"
+          },
+          {
+            "kind": "link_back",
+            "title": "Kaspersky Rescue Disk 24",
+            "arch": "x86_64"
+          },
+          {
+            "kind": "link_back",
+            "title": "R-Drive Image 7.3.7314",
+            "arch": "x86_64"
+          }
+        ]
+      },
+      {
+        "sequence": 1798394635,
+        "changes": [
+          {
+            "kind": "version",
+            "title": "openSUSE Tumbleweed 20261226 dvd",
+            "arch": "x86_64",
+            "before": "20261225",
+            "after": "20261226",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-DVD-x86_64-Snapshot20261226-Media.iso",
+            "sha256": "24501e72573d08d4727b14977a3bce27c976f36ecfd46f50436fca9e257b577e"
+          },
+          {
+            "kind": "version",
+            "title": "openSUSE Tumbleweed 20261226 net",
+            "arch": "x86_64",
+            "before": "20261225",
+            "after": "20261226",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-NET-x86_64-Snapshot20261226-Media.iso",
+            "sha256": "e2d7950e0bd1dca77e877d760456e16bf30c6ed5689f788ca46175575519e663"
+          },
+          {
+            "kind": "version",
+            "title": "openSUSE MicroOS 20261226 microos",
+            "arch": "x86_64",
+            "before": "20261225",
+            "after": "20261226",
+            "url": "https://download.opensuse.org/tumbleweed/iso/openSUSE-MicroOS-DVD-x86_64-Snapshot20261226-Media.iso",
+            "sha256": "854bb0f49b411b59cc2293cef631bfacbb379d6e909c12b6ebd0dbdb7b5b0851"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "aarch64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "sha256": "884e2bd802facdd9e6eb5aeaa37cf23e37961a686d1f103d93538d2afe39fa7d"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "x86_64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "sha256": "abd6bfa138fd2f0e76a2c3ceeb652cac1227fd82159d2ce2e18845c8e2c3ba14"
+          },
+          {
+            "kind": "link_down",
+            "title": "Clonezilla Live 3.3.5-12 stable",
+            "arch": "x86_64",
+            "url": "https://downloads.sourceforge.net/clonezilla/clonezilla-live-3.3.5-12-amd64.iso",
+            "sha256": "d8f41acfa1cd7c97e6f1d6a661aaa5cfe951066667f3913a326993d1640a4a1c"
+          },
+          {
+            "kind": "link_down",
+            "title": "FreeBSD 14.3 disc1",
+            "arch": "x86_64",
+            "url": "https://archive.freebsd.org/old-releases/ISO-IMAGES/14.3/FreeBSD-14.3-RELEASE-amd64-disc1.iso",
+            "sha256": "f564822bc72d420d1e1a6faacb72f6056d828fcf539dfafd52e08503ef5fab68"
+          },
+          {
+            "kind": "link_down",
+            "title": "Kaspersky Rescue Disk 24",
+            "arch": "x86_64"
+          },
+          {
+            "kind": "link_down",
+            "title": "R-Drive Image 7.3.7314",
+            "arch": "x86_64"
+          },
+          {
+            "kind": "link_back",
+            "title": "Puppy Linux 11.4 TrixiePup64 Wayland",
+            "arch": "x86_64",
+            "url": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/wayland/Trixiepup64_Wayland-11.4.iso",
+            "sha256": "0709180c7dd63fafdf9808914993f36bd94f4ae5c99528c2147f005645ffef80"
+          }
+        ]
+      }
+    ]
+  },
+  "incidents": {
+    "schema_version": 1,
+    "incidents": [
+      {
+        "part": "catalog",
+        "started": "2026-12-29T22:26:00Z",
+        "ended": "2026-12-29T22:31:00Z"
+      }
+    ]
+  }
+}
