@@ -1,0 +1,18 @@
+name: Site problem
+description: A page of discord.bonk-os.app is wrong, broken or unclear. Never a vulnerability.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Its address, for example https://discord.bonk-os.app/errors/.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong, and what the page should say or do.
+    validations:
+      required: true

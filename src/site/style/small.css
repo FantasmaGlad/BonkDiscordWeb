@@ -1,0 +1,173 @@
+/* SPDX-License-Identifier: MIT */
+/* SPDX-FileCopyrightText: 2026 FantasmaGlad */
+
+@media (max-width: 48rem), (max-height: 48rem) {
+  footer .columns {
+    display: none;
+  }
+
+  footer .short {
+    display: block;
+  }
+
+  footer {
+    padding-block: 0.35rem;
+  }
+}
+
+@media (max-width: 40rem), (max-height: 40rem) {
+  body {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .chart {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  }
+
+  .map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  pre {
+    padding: 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-height: 42rem) and (max-width: 48rem) {
+  h1 {
+    font-size: 1.125rem;
+  }
+
+  .chart {
+    min-height: 7rem;
+  }
+
+  pre {
+    padding: 0.35rem;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+  }
+
+  details p {
+    padding-bottom: 0.25rem;
+  }
+
+  .addresses {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 24rem) {
+  :root {
+    --gap: 0.35rem;
+  }
+
+  body {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  h1 {
+    font-size: 1.0625rem;
+  }
+
+  code {
+    font-size: 0.8em;
+  }
+
+  header,
+  main,
+  footer {
+    padding-inline: 0.75rem;
+  }
+
+  header ul {
+    gap: 0 0.6rem;
+  }
+
+  .short ul {
+    gap: 0 1rem;
+  }
+
+  header nav,
+  .short,
+  .title p,
+  .note,
+  figcaption,
+  .axis,
+  dt,
+  .rows span {
+    font-size: 0.75rem;
+  }
+
+  .button {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .facts {
+    gap: 0.2rem 0.75rem;
+  }
+
+  .chart figcaption {
+    padding-bottom: 0.4rem;
+  }
+
+  .rows li {
+    padding-block: 0.1rem;
+  }
+
+  .addresses {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .addresses td,
+  .addresses th {
+    padding-block: 0.1rem;
+    padding-right: 0.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  body {
+    line-height: 1.25;
+  }
+
+  .brand img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .points,
+  details p,
+  .rows li > code {
+    font-size: 0.75rem;
+  }
+
+  .chart {
+    min-height: 6.5rem;
+  }
+
+  .addresses {
+    line-height: 1.15;
+  }
+
+  ul.points li {
+    padding-block: 0;
+  }
+
+  .rows li {
+    padding-block: 0.05rem;
+  }
+}

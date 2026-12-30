@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 FantasmaGlad
+
+import { drawVersions } from "../live/draw/versions.ts";
+import { Drawn } from "../site/drawn.tsx";
+import { PATHS } from "../site/links.ts";
+import type { Context, Page } from "../site/page.ts";
+import { named } from "../site/part.ts";
+
+export function versionsPages({ snapshot, text, live }: Context): Page[] {
+  const settings = live("versions");
+  const parts = drawVersions(snapshot.status, settings);
+  const body = <Drawn of={named(parts)} />;
+  return [{ path: PATHS.versions, ...text.versions, live: settings, body }];
+}
