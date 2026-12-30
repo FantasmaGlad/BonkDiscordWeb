@@ -16,7 +16,6 @@ export type Page = {
   section?: string;
   canonical?: string;
   listed?: boolean;
-  changed?: number;
   live?: Settings;
 };
 
@@ -31,4 +30,4 @@ export type Context = {
 export type PageBuilder = (context: Context) => Page[];
 
 export const isListed = ({ path, canonical, listed }: Page): boolean =>
-  listed !== false && (canonical ?? path) === path;
+  listed === true && (canonical ?? path) === path;

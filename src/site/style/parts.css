@@ -135,6 +135,7 @@ th {
 
 .pager {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   color: var(--muted);
@@ -173,10 +174,6 @@ footer {
 .columns h2 {
   color: var(--muted);
   font-size: 0.8125rem;
-}
-
-.columns a {
-  padding-block: 0.05rem;
 }
 
 footer a {

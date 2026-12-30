@@ -41,8 +41,9 @@ export const EN = {
   live: {
     reading: {
       read: "Read from the bot on {when}.",
-      current: "Current state, read from the bot.",
+      current: "Current state, read from the bot on {when}.",
       silent: "The bot does not answer. Last reading: {when}.",
+      limited: "Too many requests, the bot is asked again later. Last reading: {when}.",
       unknown: "The answer of the bot is not readable. Last reading: {when}.",
       unpublished: "Unknown publication. List of {when}.",
     },
@@ -152,7 +153,6 @@ export const EN = {
   catalog: {
     summary:
       "The publications of the signed Bonk catalog that changed a version, a link, a hash or a system, latest first.",
-    none: "No change is recorded. The images are on [bonk-os.app](systems).",
   },
   commands: {
     title: "Bonk commands",
@@ -175,11 +175,11 @@ export const EN = {
     title: "Error codes",
     summary: "The error codes of Bonk, with their causes, their exit codes and what to do.",
     one: "{code}: {title}",
-    oneSummary: "Bonk error {code}, exit code {exit}: {title}.",
+    oneSummary: "Bonk error {code}, exit code {exit}: {title}. {remedy}",
     advice: "Causes and remedy",
     causes: "Likely causes",
     remedy: "What to do",
-    more: "Exit code {exit}. In a terminal: `bonk explain {code}`.",
+    more: "In a terminal: `bonk explain {code}`.",
   },
   machines: {
     title: "Simulated machines",

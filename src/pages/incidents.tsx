@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
 import { drawIncidents, incidentTurns } from "../live/draw/incidents.ts";
-import { reading } from "../live/draw/reading.ts";
 import { Drawn } from "../site/drawn.tsx";
 import { fill } from "../site/fill.ts";
 import { PATHS } from "../site/links.ts";
@@ -20,17 +19,12 @@ export function incidentsPages(context: Context): Page[] {
     title: text.incidents.title,
     summary: fill(text.incidents.summary, { minutes: service.tolerated_minutes }),
     turns: incidentTurns(incidents),
-    show: (turn) => {
-      const settings = settingsOf(turn.number);
-      return (
-        <>
-          <Drawn of={named(drawIncidents(incidents, settings))} />
-          <Pager context={context} base={base} turn={turn} />
-          <Drawn of={named({ reading: reading(settings, "read") })} />
-        </>
-      );
-    },
+    show: (turn) => (
+      <>
+        <Drawn of={named(drawIncidents(incidents, settingsOf(turn.number)))} />
+        <Pager context={context} base={base} turn={turn} />
+      </>
+    ),
   });
-  const listed = incidents.incidents.length > 0;
-  return pages.map((page, at) => ({ ...page, listed, live: settingsOf(at + 1) }));
+  return pages.map((page, at) => ({ ...page, live: settingsOf(at + 1) }));
 }

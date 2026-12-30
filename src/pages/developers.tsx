@@ -79,5 +79,5 @@ export function developersPages({ snapshot, text: { developers } }: Context): Pa
     </>
   );
   const summary = fill(developers.summary, { burst, perMinute });
-  return [{ path: PATHS.developers, title: developers.title, summary, body }];
+  return [{ path: PATHS.developers, title: developers.title, summary, listed: true, body }];
 }

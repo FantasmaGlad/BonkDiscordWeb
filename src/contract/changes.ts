@@ -7,7 +7,6 @@ import {
   type Content,
   exactly,
   link,
-  list,
   object,
   optional,
   positive,
@@ -47,7 +46,7 @@ export const CHANGES = answer(
     schema_version: exactly(1),
     page: positive,
     pages: positive,
-    publications: list(object({ sequence: positive, changes: some(change) })),
+    publications: some(object({ sequence: positive, changes: some(change) })),
   }),
 );
 

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* SPDX-FileCopyrightText: 2026 FantasmaGlad */
 
-@media (max-width: 48rem), (max-height: 45rem) {
+@media (max-width: 48rem), (max-height: 48rem) {
   footer .columns {
     display: none;
   }
@@ -19,13 +19,6 @@
   body {
     font-size: 0.875rem;
     line-height: 1.4;
-  }
-
-  .title p {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
 
   .chart {
@@ -51,20 +44,12 @@
 }
 
 @media (max-height: 42rem) and (max-width: 48rem) {
-  .title p:not(.trail) {
-    display: none;
-  }
-
   h1 {
     font-size: 1.125rem;
   }
 
   .chart {
     min-height: 7rem;
-  }
-
-  .chart .axis {
-    display: none;
   }
 
   pre {
@@ -83,14 +68,18 @@
   }
 }
 
-@media (max-width: 22rem) {
+@media (max-width: 24rem) {
   :root {
-    --gap: 0.4rem;
+    --gap: 0.35rem;
   }
 
   body {
     font-size: 0.8125rem;
     line-height: 1.35;
+  }
+
+  h1 {
+    font-size: 1.0625rem;
   }
 
   code {
@@ -107,24 +96,35 @@
     gap: 0 0.6rem;
   }
 
-  header nav,
-  footer .short {
-    font-size: 0.75rem;
-  }
-
   .short ul {
     gap: 0 1rem;
   }
 
-  .rows li {
-    padding-block: 0.15rem;
+  header nav,
+  .short,
+  .title p,
+  .note,
+  figcaption,
+  .axis,
+  dt,
+  .rows span {
+    font-size: 0.75rem;
   }
 
-  .rows span,
-  .rows li > code {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .button {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .facts {
+    gap: 0.2rem 0.75rem;
+  }
+
+  .chart figcaption {
+    padding-bottom: 0.4rem;
+  }
+
+  .rows li {
+    padding-block: 0.1rem;
   }
 
   .addresses {
@@ -136,5 +136,38 @@
   .addresses th {
     padding-block: 0.1rem;
     padding-right: 0.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  body {
+    line-height: 1.25;
+  }
+
+  .brand img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .points,
+  details p,
+  .rows li > code {
+    font-size: 0.75rem;
+  }
+
+  .chart {
+    min-height: 6.5rem;
+  }
+
+  .addresses {
+    line-height: 1.15;
+  }
+
+  ul.points li {
+    padding-block: 0;
+  }
+
+  .rows li {
+    padding-block: 0.05rem;
   }
 }

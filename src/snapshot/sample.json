@@ -1,14 +1,14 @@
 {
   "status": {
     "schema_version": 4,
-    "version": "1.1.0",
+    "version": "1.2.0",
     "bonk": "0.1.17",
     "sha256": {
-      "bot": "1e611ab039a140d4b66e94263b03a6add59a5fc03455378165bbf1b790433d53",
+      "bot": "3a7ddc3f84733b5858c3987a632eb52e3503f6197b7f95c19dd97207056fce92",
       "bonk": "395cdc36784ceb24d0d56bfd4bd6e0bc411fe80d292dff5fd05dc94adda1a43c"
     },
-    "started": 1798451583,
-    "uptime_seconds": 171287,
+    "started": 1798625986,
+    "uptime_seconds": 1130,
     "parts": {
       "discord": true,
       "simulation": true,
@@ -16,14 +16,14 @@
       "github": true,
       "storage": true
     },
-    "availability_hundredths_of_percent": 10000,
+    "availability_hundredths_of_percent": 9997,
     "answer_ms": {
       "median": 5,
       "p99": 20
     },
     "catalog": {
-      "sequence": 1798598874,
-      "expires": 1799808474,
+      "sequence": 1798623742,
+      "expires": 1799833342,
       "images": 694,
       "stale": 15
     },
@@ -52,11 +52,11 @@
         "values": [
           0,
           0,
-          0,
           1,
           5,
           0,
           5,
+          0,
           0,
           0,
           0,
@@ -1079,7 +1079,7 @@
         "command": "write",
         "machine": "linux-laptop",
         "run": "bonk write --simulate key.img linux.iso --yes",
-        "transcript": "$ bonk write --simulate key.img linux.iso --yes\nWrite finished: 1.8 MB in 0.0 s (381.7 MB/s)\n  Target: image key.img\n  Source: linux.iso (raw)\n  Image: hybrid ISO (BIOS, UEFI, El Torito)\n  SHA-256: 188cfb24c7747415baf84b164d7270b74132e69047c693d128dec94c25e01357\n  Verification: passed, read back 1.8 MB in 0.0 s (528.1 MB/s)\n  GPT: kept as published, as an ISO",
+        "transcript": "$ bonk write --simulate key.img linux.iso --yes\nWrite finished: 1.8 MB in 0.0 s (377.2 MB/s)\n  Target: image key.img\n  Source: linux.iso (raw)\n  Image: hybrid ISO (BIOS, UEFI, El Torito)\n  SHA-256: 188cfb24c7747415baf84b164d7270b74132e69047c693d128dec94c25e01357\n  Verification: passed, read back 1.8 MB in 0.0 s (522.4 MB/s)\n  GPT: kept as published, as an ISO",
         "exit_code": 0,
         "ending": "exit"
       },
@@ -1238,6 +1238,54 @@
     "page": 1,
     "pages": 1,
     "publications": [
+      {
+        "sequence": 1798623742,
+        "changes": [
+          {
+            "kind": "hash",
+            "title": "FuguIta 8.0 usb",
+            "arch": "x86_64",
+            "url": "https://jp1.dl.fuguita.org/LiveUSB/FuguIta-8.0-amd64-202612301.img.gz",
+            "sha256": "c993dc1134c261110bb07e5db36c40ae77bfa9e81328b470b1e385231a2ba724"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "x86_64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+            "sha256": "3c0ace903c0a78b13a09d5649ffc4409370f6d8dab2a79fea310b20ac20a2ac2"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 offline",
+            "arch": "aarch64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+            "sha256": "884e2bd802facdd9e6eb5aeaa37cf23e37961a686d1f103d93538d2afe39fa7d"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "x86_64",
+            "before": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "after": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "url": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+            "sha256": "abd6bfa138fd2f0e76a2c3ceeb652cac1227fd82159d2ce2e18845c8e2c3ba14"
+          },
+          {
+            "kind": "address",
+            "title": "openSUSE Leap 16.0 online",
+            "arch": "aarch64",
+            "before": "https://mirror.shomepower.com/opensuse/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "after": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "url": "https://mirrors.gigenet.com/opensuse/opensuse//distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+            "sha256": "ddafce5c7ce040b227743ca4ee19b2aab0700fa3a028df19290b4a95b31c4bf3"
+          }
+        ]
+      },
       {
         "sequence": 1798598874,
         "changes": [

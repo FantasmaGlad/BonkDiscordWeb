@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
-import { PARTS, type Status } from "../../contract/status.ts";
+import { PARTS, type Part, type Status, takenAt } from "../../contract/status.ts";
 import { type Element, element } from "../../site/element.ts";
 import { fill } from "../../site/fill.ts";
 import { stamp } from "../../site/moment.ts";
@@ -17,9 +17,9 @@ function stateOf(works: boolean | null): keyof typeof CLASSES {
   return works ? "ok" : "error";
 }
 
-function parts(status: Status, text: LiveText): Element {
+function parts(works: (part: Part) => boolean | null, text: LiveText): Element {
   const items = PARTS.map((part) => {
-    const state = stateOf(status.parts[part]);
+    const state = stateOf(works(part));
     const shown = element("strong", {}, text.states[state]);
     return element("li", { class: CLASSES[state] }, `${text.parts[part]} `, shown);
   });
@@ -45,12 +45,14 @@ function counters(status: Status, { text, tag }: Settings): Element {
   ]);
 }
 
+export const drawUnchecked = ({ text }: Settings) => ({ parts: parts(() => null, text) });
+
 export function drawStatus(status: Status, settings: Settings) {
   const period = status.usage.find(({ id }) => id === settings.period);
   if (period === undefined) throw new Error(fill("no period {id}", { id: settings.period ?? "" }));
   return {
-    parts: parts(status, settings.text),
-    chart: chart(period, status.started + status.uptime_seconds, settings.text.chart),
+    parts: parts((part) => status.parts[part], settings.text),
+    chart: chart(period, takenAt(status), settings.text.chart),
     facts: counters(status, settings),
   };
 }

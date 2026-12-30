@@ -11,7 +11,7 @@ export const mapPages = ({ language, text }: Context): Page[] => [
     ...text.map,
     body: (
       <div className="columns map">
-        <Sections language={language} current={PATHS.map} />
+        <Sections language={language} place={{ path: PATHS.map, section: PATHS.map }} />
       </div>
     ),
   },

@@ -13,6 +13,7 @@ type Listing<T> = {
   base: string;
   title: string;
   summary: string;
+  listed?: boolean;
   turns: Turn<T>[];
   show: (turn: Turn<T>) => ReactNode;
 };
@@ -22,14 +23,15 @@ export function Pager({ context, base, turn }: PagerProps) {
   return <Drawn of={pager(turn, addressOf, context.text.live.pager)} />;
 }
 
-export function listing<T>(context: Context, listed: Listing<T>): Page[] {
-  const { base, title, summary, turns, show } = listed;
+export function listing<T>(context: Context, shown: Listing<T>): Page[] {
+  const { base, title, summary, listed = false, turns, show } = shown;
   const text = context.text.live.pager;
   return turns.map((turn) => ({
     path: numbered(base, turn.number),
     section: base,
     title: titleOf(title, turn, text),
     summary: summaryOf(summary, turn, text),
+    listed: listed && turn.number === 1,
     body: show(turn),
   }));
 }

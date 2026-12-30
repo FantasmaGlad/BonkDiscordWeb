@@ -19,11 +19,13 @@ function built(leaf: Leaf, parentSpace: string): Node {
 export function show(parts: Parts): void {
   for (const part of named(parts)) {
     const shown = document.querySelector(`[${PART}="${part.attributes[PART]}"]`);
+    const drawn = built(part, HTML);
+    if (shown?.isEqualNode(drawn)) continue;
     if (shown?.localName === part.tag) {
       for (const [name, value] of Object.entries(part.attributes)) shown.setAttribute(name, value);
-      shown.replaceChildren(...built(part, HTML).childNodes);
+      shown.replaceChildren(...drawn.childNodes);
     } else {
-      shown?.replaceWith(built(part, HTML));
+      shown?.replaceWith(drawn);
     }
   }
 }

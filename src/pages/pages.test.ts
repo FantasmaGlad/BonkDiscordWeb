@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { sitemap } from "../site/crawlers.ts";
 import { sample } from "../snapshot/snapshot.ts";
@@ -59,36 +59,91 @@ describe("every page", () => {
   });
 });
 
-describe("the map for crawlers", () => {
-  it("lists every page to index, at its own address, and no other", () => {
-    const root = sample().service.site;
-    const listed = [...sitemap(root, SITE).matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, at]) => at);
-    const indexed = SITE.filter(
-      ({ path, html }) =>
-        !html.includes('content="noindex') &&
-        html.includes(`rel="canonical" href="${root}${path}"`),
-    );
-    expect(listed).toEqual(indexed.map(({ path }) => `${root}${path}`));
-    expect(listed).toContain(`${root}/errors/page/2/`);
-    expect(listed).not.toContain(`${root}/period/7d/`);
-    expect(listed).not.toContain(`${root}/404.html`);
-    expect(listed).toContain(`${root}/cli/write/`);
-    expect(listed, "no example").not.toContain(`${root}/cli/repair-gpt/`);
+describe("the pages proposed to search engines", () => {
+  const { site: root } = sample().service;
+  const proposed = [...sitemap(root, SITE).matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, at = ""]) =>
+    at.slice(root.length),
+  );
+  const robotsOf = (html: string) => /<meta name="robots" content="([^"]*)"/.exec(html)?.[1];
+
+  it("are the home, the reference, the API, the way in and the legal texts", () => {
+    const { cli, examples } = sample();
+    expect(proposed).toEqual([
+      "/",
+      "/join/",
+      "/cli/",
+      ...cli.commands
+        .filter(({ command }) => examples.commands.some((played) => played.command === command))
+        .map(({ command }) => `/cli/${command.replaceAll(" ", "-")}/`),
+      "/errors/",
+      ...cli.errors.map(({ code }) => `/errors/${code}/`),
+      "/machines/",
+      ...cli.machines.map(({ id }) => `/machines/${id}/`),
+      "/discord/",
+      "/developers/",
+      "/terms/",
+      "/privacy/",
+    ]);
   });
 
-  it("dates only the pages whose content has a date", () => {
-    const { site } = sample().service;
-    const xml = sitemap(site, SITE);
+  it("are the only ones to index; the others are followed and linked", () => {
+    const linked = new Set(
+      SITE.flatMap(({ html }) => [...html.matchAll(/ href="(\/[^"?#]*)/g)].map(([, at]) => at)),
+    );
+    for (const { path, html } of SITE.filter(({ path }) => !path.startsWith("/period/"))) {
+      const indexed = proposed.includes(path);
+      expect(robotsOf(html), path).toMatch(indexed ? /^index, follow/ : /^noindex, follow$/);
+      expect(linked.has(path) || path === "/404.html", path).toBe(true);
+    }
     const [latest] = sample().changes.publications;
-    const dated = [...xml.matchAll(/<loc>([^<]*)<\/loc><lastmod>/g)].map(([, at]) => at);
-    expect(dated.every((at) => at?.startsWith(`${site}/catalog/1`))).toBe(true);
-    expect(xml).toContain(`/catalog/${latest?.sequence}/</loc><lastmod>2026-12-30T02:47:54Z<`);
+    for (const path of ["/errors/page/2/", "/catalog/", `/catalog/${latest?.sequence}/`]) {
+      expect(proposed, path).not.toContain(path);
+      expect(linked.has(path), path).toBe(true);
+    }
   });
 });
 
-it("serves the site at the address the bot gives", () => {
-  const { host } = new URL(sample().service.site);
-  expect(readFileSync("public/CNAME", "utf8").trim()).toBe(host);
+it("says in two sentences what an error is and what to do", () => {
+  const page = SITE.find(({ path }) => path === "/errors/E2001/");
+  const said =
+    "Bonk error E2001, exit code 3: Target refused by the safety filter. " +
+    "See the reasons with `bonk debug filter <disk>`.";
+  expect(page?.page.summary).toBe(said);
+  expect(textOf(page?.html ?? "")).toContain("What to do");
+  const short = SITE.find(({ path }) => path === "/errors/E1003/");
+  expect(short?.page.summary).toMatch(
+    / List the identifiers with `bonk list --all` and try again\.$/,
+  );
+  expect(textOf(short?.html ?? "")).not.toContain("What to do");
+});
+
+it("says first how fresh a page is, when it shows the state of the bot", () => {
+  for (const { path, page, html } of SITE) {
+    const [, after = ""] = html.split(/<div class="title"[^>]*>.*?<\/div>/s);
+    const first = after.startsWith('<p class="note" role="status"');
+    expect(first, path).toBe(page.live !== undefined);
+  }
+});
+
+it("lets the keyboard scroll every output", () => {
+  const outputs = SITE.flatMap(({ html }) => html.match(/<pre[^>]*>/g) ?? []);
+  expect(outputs.length).toBeGreaterThan(sample().examples.commands.length);
+  for (const output of outputs) expect(output).toContain('tabindex="0"');
+});
+
+it("marks the page shown, and its section from a page below", () => {
+  const marks = (path: string) =>
+    [
+      ...(SITE.find((page) => page.path === path)?.html ?? "").matchAll(
+        /<a href="([^"]*)" aria-current="(\w+)"/g,
+      ),
+    ].map(([, to, mark]) => `${to} ${mark}`);
+  expect(marks("/errors/")).toEqual(["/errors/ page"]);
+  expect(marks("/errors/page/2/")).toEqual(["/errors/ true"]);
+  expect(marks("/errors/E1003/")).toEqual(["/errors/ true"]);
+  expect(marks("/")).toEqual(["/ page", "/ true"]);
+  expect(marks("/period/7d/")).toEqual(["/ true", "/period/7d/ true"]);
+  expect(marks("/terms/")).toEqual(["/terms/ page"]);
 });
 
 it("escapes the texts of the bot in every page", () => {
@@ -112,19 +167,17 @@ it("escapes the texts of the bot in every page", () => {
 });
 
 it("says that nothing is recorded or configured", () => {
-  const { incidents, changes, service, ...snapshot } = sample();
+  const { incidents, service, ...snapshot } = sample();
   const site = built({
     ...snapshot,
     incidents: { ...incidents, incidents: [] },
-    changes: { ...changes, publications: [] },
     service: { ...service, invite: null, install: null },
   });
   const page = (path: string) => site.find((page) => page.path === path);
   expect(textOf(page("/incidents/")?.html ?? "")).toContain("No outage is recorded.");
-  expect(textOf(page("/catalog/")?.html ?? "").join(" ")).toContain("No change is recorded.");
   expect(textOf(page("/join/")?.html ?? "")).toContain("No invitation is configured.");
   expect(page("/")?.html).not.toMatch(/class="button[ "]/);
-  expect([page("/incidents/")?.page.listed, page("/join/")?.page.listed]).toEqual([false, false]);
+  expect(page("/join/")?.html).toContain('content="noindex, follow"');
 });
 
 it("gives a second language its addresses, its links and its alternates", () => {

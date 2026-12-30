@@ -1,26 +1,16 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
-import { sameButCounters } from "./change.ts";
-import { loadSnapshot, readSnapshot, type Snapshot } from "./snapshot.ts";
+import { replaces } from "./published.ts";
+import { loadSnapshot } from "./snapshot.ts";
 
 const PATIENCE_MS = 30_000;
+const ABSENT = 404;
 
-async function published(site: string): Promise<Snapshot> {
-  const address = `${site}/snapshot.json`;
-  const response = await fetch(address, { signal: AbortSignal.timeout(PATIENCE_MS) });
-  if (!response.ok) throw new Error(`${address}: ${response.status}`);
-  return readSnapshot(await response.json());
-}
-
-async function changed(snapshot: Snapshot): Promise<boolean> {
-  try {
-    return !sameButCounters(snapshot, await published(snapshot.service.site));
-  } catch (error) {
-    console.error("the published reading cannot be compared:", error);
-    return true;
-  }
-}
-
-const [file = "snapshot.json"] = process.argv.slice(2);
-console.log(`changed=${await changed(loadSnapshot(file))}`);
+const [file = "snapshot.json", commit = ""] = process.argv.slice(2);
+const snapshot = loadSnapshot(file);
+const address = `${snapshot.service.site}/snapshot.json`;
+const response = await fetch(address, { signal: AbortSignal.timeout(PATIENCE_MS) });
+if (!response.ok && response.status !== ABSENT) throw new Error(`${address}: ${response.status}`);
+const changed = response.status === ABSENT || replaces({ commit, snapshot }, await response.json());
+console.log(`changed=${changed}`);

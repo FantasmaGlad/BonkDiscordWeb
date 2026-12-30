@@ -8,11 +8,14 @@ import type { Settings } from "../settings.ts";
 
 export type State = keyof Settings["text"]["reading"];
 
-const FAILURES: readonly State[] = ["silent", "unknown", "unpublished"];
+const FAILURES: readonly State[] = ["silent", "limited", "unknown", "unpublished"];
 
-export const reading = ({ text, taken }: Settings, state: State): Element =>
-  element(
-    "p",
-    { class: FAILURES.includes(state) ? "note failure" : "note", role: "status" },
-    fill(text.reading[state], { when: stamp(taken) }),
-  );
+export function reading({ text, taken }: Settings, state: State): Element {
+  const failed = FAILURES.includes(state);
+  const attributes = {
+    class: failed ? "note failure" : "note",
+    role: "status",
+    "aria-live": failed ? "polite" : "off",
+  };
+  return element("p", attributes, fill(text.reading[state], { when: stamp(taken) }));
+}

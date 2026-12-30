@@ -25,6 +25,7 @@ function list(context: Context): Page {
     path: PATHS.machines,
     title: text.machines.title,
     summary: text.machines.summary,
+    listed: true,
     body: (
       <>
         <ul className="rows">
@@ -51,6 +52,7 @@ function detail(context: Context, { id, title, summary }: Cli["machines"][number
     path: machinePath(id),
     title,
     summary: fill(text.machines.one, { summary }),
+    listed: true,
     parent: { path: PATHS.machines, title: text.machines.title },
     body: <Run context={context} played={played} />,
   };

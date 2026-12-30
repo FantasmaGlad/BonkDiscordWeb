@@ -22,7 +22,6 @@ defaults:
 jobs:
   check:
     name: check
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -56,9 +55,9 @@ jobs:
           node-version: "24"
       - name: Read the bot
         run: node src/snapshot/command.ts snapshot.json
-      - name: Compare with the published reading, counters aside
+      - name: Compare with the published reading and commit, counters aside
         id: compare
-        run: node src/snapshot/compare.ts snapshot.json | tee -a "$GITHUB_OUTPUT"
+        run: node src/snapshot/compare.ts snapshot.json "$GITHUB_SHA" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reading
@@ -69,10 +68,7 @@ jobs:
   build:
     name: build
     needs: [check, reading]
-    if: >-
-      !cancelled() && needs.reading.result == 'success'
-      && (needs.check.result == 'success' || needs.reading.outputs.changed == 'true')
-      && needs.check.result != 'failure' && needs.check.result != 'cancelled'
+    if: needs.reading.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -89,7 +85,7 @@ jobs:
       - name: Site, on the reading of the bot
         run: |
           pnpm install --frozen-lockfile
-          pnpm build snapshot.json
+          pnpm build snapshot.json "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
@@ -98,7 +94,6 @@ jobs:
   publication:
     name: publication
     needs: build
-    if: "!cancelled() && needs.build.result == 'success'"
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -114,7 +109,6 @@ jobs:
   prune:
     name: prune
     needs: publication
-    if: "!cancelled() && needs.publication.result == 'success'"
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

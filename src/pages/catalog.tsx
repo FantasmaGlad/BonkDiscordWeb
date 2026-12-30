@@ -8,28 +8,19 @@ import {
   publicationHeading,
   publicationRows,
 } from "../live/draw/publication.ts";
-import { reading } from "../live/draw/reading.ts";
 import { numbered, publicationPath } from "../site/address.ts";
 import { Drawn } from "../site/drawn.tsx";
-import { BONK, PATHS } from "../site/links.ts";
-import { marked } from "../site/marked.ts";
+import { PATHS } from "../site/links.ts";
 import { stamp } from "../site/moment.ts";
 import type { Context, Page } from "../site/page.ts";
 import { turns } from "../site/pager.ts";
-import { named, PART } from "../site/part.ts";
+import { PART } from "../site/part.ts";
 import { listing, Pager } from "./listing.tsx";
 
-const SIZE = 8;
+const SIZE = 5;
 
 function Rows({ context, shown }: { context: Context; shown: Publication[] }) {
   const { text, prefix } = context;
-  if (shown.length === 0) {
-    return (
-      <p>
-        <Drawn of={marked(text.catalog.none, { systems: BONK.systems })} />
-      </p>
-    );
-  }
   return (
     <ul className="rows">
       {shown.map((publication) => (
@@ -55,13 +46,10 @@ function lists(context: Context): Page[] {
     summary: text.catalog.summary,
     turns: turns(publications, SIZE),
     show: (turn) => (
-      <>
-        <div className="whole" {...{ [PART]: "list" }}>
-          <Rows context={context} shown={turn.items} />
-          <Pager context={context} base={base} turn={turn} />
-        </div>
-        {turn.number === 1 && <Drawn of={named({ reading: reading(live, "read") })} />}
-      </>
+      <div className="whole" {...{ [PART]: "list" }}>
+        <Rows context={context} shown={turn.items} />
+        <Pager context={context} base={base} turn={turn} />
+      </div>
     ),
   });
   return first === undefined ? [] : [{ ...first, live }, ...others];
@@ -74,7 +62,6 @@ function detail(context: Context, publication: Publication): Page[] {
   return changeTurns(publication).map((turn) => ({
     path: numbered(base, turn.number),
     ...publicationHeading(publication, turn, text.live),
-    changed: publication.sequence,
     body: <Drawn of={publicationRows(turn, addressOf, text.live)} />,
   }));
 }

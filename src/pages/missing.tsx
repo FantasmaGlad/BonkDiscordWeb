@@ -8,7 +8,6 @@ export const missingPages = ({ text, prefix }: Context): Page[] => [
   {
     path: PATHS.missing,
     ...text.missing,
-    listed: false,
     body: (
       <p>
         <a href={`${prefix}${PATHS.map}`}>{text.links.map}</a>

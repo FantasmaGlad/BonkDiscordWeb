@@ -7,7 +7,7 @@ import type { Context, Page } from "../site/page.ts";
 import { turns } from "../site/pager.ts";
 import { listing, Pager } from "./listing.tsx";
 
-const SIZE = 7;
+const SIZE = 6;
 
 const Rows = ({ shown }: { shown: Cli["discord"] }) => (
   <ul className="rows">
@@ -26,6 +26,7 @@ export const discordPages = (context: Context): Page[] =>
   listing(context, {
     base: PATHS.discord,
     ...context.text.discord,
+    listed: true,
     turns: turns(context.snapshot.cli.discord, SIZE),
     show: (turn) => (
       <>

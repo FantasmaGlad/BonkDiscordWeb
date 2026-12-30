@@ -14,7 +14,11 @@ import { listing, Pager } from "./listing.tsx";
 const SIZE = 10;
 const MANY_CAUSES = 4;
 
+const NEXT_SENTENCE = /(?<=\.)\s+(?=[A-Z`])/;
+
 type AdviceProps = { text: Context["text"]; code: Code };
+
+const sentencesOf = ({ remedy }: Code): string[] => remedy.split(NEXT_SENTENCE);
 
 const Causes = ({ causes }: { causes: string[] }) => (
   <ul className="points">
@@ -52,19 +56,25 @@ const Unfolded = ({ text, code }: AdviceProps) => (
   <>
     <h2>{text.errors.causes}</h2>
     <Causes causes={code.causes} />
-    <h2>{text.errors.remedy}</h2>
-    <Remedy remedy={code.remedy} />
+    {sentencesOf(code).length > 1 && (
+      <>
+        <h2>{text.errors.remedy}</h2>
+        <Remedy remedy={code.remedy} />
+      </>
+    )}
   </>
 );
 
 function detail({ text }: Context, code: Code): Page {
   const Advice = code.causes.length > MANY_CAUSES ? Folded : Unfolded;
-  const values = { code: code.code, title: code.title, exit: code.exit_code };
+  const [remedy = ""] = sentencesOf(code);
+  const values = { code: code.code, title: code.title, exit: code.exit_code, remedy };
   return {
     path: errorPath(code.code),
     title: fill(text.errors.one, values),
     summary: fill(text.errors.oneSummary, values),
     parent: { path: PATHS.errors, title: text.errors.title },
+    listed: true,
     body: (
       <>
         <Advice text={text} code={code} />
@@ -96,6 +106,7 @@ export function errorPages(context: Context): Page[] {
     base,
     title: text.errors.title,
     summary: text.errors.summary,
+    listed: true,
     turns: turns(errors, SIZE),
     show: (turn) => (
       <>

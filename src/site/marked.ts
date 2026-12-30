@@ -9,7 +9,7 @@ const LINK = /\[([^\]]+)\]\((\w+)\)/;
 
 function linked(text: string, links: Links): Leaf[] {
   const [found, label = "", name = ""] = LINK.exec(text) ?? [];
-  const address = links[name];
+  const address = Object.hasOwn(links, name) ? links[name] : undefined;
   if (found === undefined || address === undefined) return text === "" ? [] : [text];
   const at = text.indexOf(found);
   return [

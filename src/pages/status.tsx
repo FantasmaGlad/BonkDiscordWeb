@@ -3,7 +3,6 @@
 
 import type { Period } from "../contract/status.ts";
 import { periodTitle } from "../live/draw/chart.ts";
-import { reading } from "../live/draw/reading.ts";
 import { drawStatus } from "../live/draw/status.ts";
 import { periodPath } from "../site/address.ts";
 import { Drawn } from "../site/drawn.tsx";
@@ -60,6 +59,7 @@ function pageOf(context: Context, period: Period, at: number): Page {
     section: PATHS.status,
     title: text.name,
     summary: text.status.summary,
+    listed: true,
     live,
     body: (
       <>
@@ -67,7 +67,6 @@ function pageOf(context: Context, period: Period, at: number): Page {
           <Drawn of={named({ parts })} />
           <Buttons {...context} />
         </div>
-        <Drawn of={named({ reading: reading(live, "read") })} />
         <Periods context={context} current={period} />
         <Drawn of={named({ chart, facts })} />
       </>

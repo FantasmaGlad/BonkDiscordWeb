@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EN } from "../texts/en.ts";
+import { LANGUAGES } from "../texts/languages.ts";
 import { announced, fileOf, numbered } from "./address.ts";
-import { robots } from "./crawlers.ts";
+import { robots, sitemap } from "./crawlers.ts";
 import { fill } from "./fill.ts";
 import { marked } from "./marked.ts";
-import { day, iso, minuteOf, stamp } from "./moment.ts";
+import { day, minuteOf, stamp } from "./moment.ts";
 import { grouped, hundredths, percent } from "./number.ts";
 import { pager, summaryOf, titleOf, turns } from "./pager.ts";
+import { stylesheet } from "./stylesheet.ts";
 
 const TEXT = EN.live.pager;
 
@@ -26,6 +29,9 @@ describe("a text", () => {
       ", ",
       code("x"),
     ]);
+    for (const name of ["constructor", "toString", "__proto__"]) {
+      expect(marked(`[here](${name})`, { place: "/x" }), name).toEqual([`[here](${name})`]);
+    }
     expect(marked("[here](place) or [here](place)", { place: "/x" })).toEqual([link, " or ", link]);
   });
 
@@ -37,7 +43,6 @@ describe("a text", () => {
 
 it("writes moments in UTC", () => {
   expect(stamp(1_798_370_233)).toBe("2026-12-27 11:17 UTC");
-  expect(iso(1_798_370_233)).toBe("2026-12-27T11:17:13Z");
   expect(day(0)).toBe("1970-01-01");
   expect(minuteOf("1970-01-01T01:00:59Z")).toBe(60);
 });
@@ -89,4 +94,21 @@ it("gives each address its file", () => {
 it("opens the site to crawlers", () => {
   const rules = "User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n";
   expect(robots("https://example.org")).toBe(rules);
+});
+
+it("escapes an address in the map for crawlers", () => {
+  const [language] = LANGUAGES;
+  const page = { path: "/", title: "X", summary: "X", body: null, listed: true };
+  const map = sitemap("https://example.org", [{ page, language, path: `/a&b<c>"d"'e'/` }]);
+  expect(map).toContain(
+    "<loc>https://example.org/a&amp;b&lt;c&gt;&quot;d&quot;&apos;e&apos;/</loc>",
+  );
+});
+
+it("serves every style sheet of the site", () => {
+  const sheets = readdirSync("src/site/style");
+  expect(sheets).toContain("small.css");
+  for (const sheet of sheets) {
+    expect(stylesheet(), sheet).toContain(readFileSync(`src/site/style/${sheet}`, "utf8"));
+  }
 });

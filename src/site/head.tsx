@@ -98,7 +98,7 @@ export function Head({ place, languages, files }: HeadProps) {
       <meta name="theme-color" content="#17151b" media="(prefers-color-scheme: dark)" />
       <title>{documentTitle(page, language.text.name)}</title>
       <meta name="description" content={unmarked(page.summary)} />
-      <meta name="robots" content={page.listed === false ? "noindex, follow" : INDEXED} />
+      <meta name="robots" content={page.listed === true ? INDEXED : "noindex, follow"} />
       <link rel="canonical" href={canonicalOf(place)} />
       <Alternates place={place} languages={languages} />
       <Icons />

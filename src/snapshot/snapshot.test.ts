@@ -55,7 +55,7 @@ describe("the reading of the bot", () => {
   });
 
   it("refuses answers that contradict each other", async () => {
-    const { examples, cli } = SAMPLE;
+    const { examples, cli, service } = SAMPLE;
     const [example] = examples.commands;
     for (const [address, answer, field] of [
       ["/api/examples", { ...examples, bonk: "9" }, "/api/examples.bonk"],
@@ -64,6 +64,13 @@ describe("the reading of the bot", () => {
       ["/api/examples", { ...examples, commands: [{ ...example, command: "x" }] }, "[0].command"],
       ["/api/examples", { ...examples, commands: [{ ...example, exit_code: null }] }, "exit_code"],
       ["/api/cli", { ...cli, bonk: "9" }, "/api/cli.bonk"],
+      ["/api/service", { ...service, site: "https://example.org" }, "/api/service.site: "],
+      ["/api/service", { ...service, site: `${service.site}/` }, "/api/service.site: "],
+      [
+        "/api/changes",
+        { ...changes, page: 1, pages: 1, publications: [] },
+        "/api/changes.publications: ",
+      ],
       ["/api/changes?page=2", { ...changes, page: 2, pages: 2, publications: [first] }, "sequence"],
     ] as const) {
       await expect(collected({ [address]: answer }), field).rejects.toThrow(field);

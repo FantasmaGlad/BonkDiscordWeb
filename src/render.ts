@@ -24,7 +24,7 @@ function write(file: string, content: string): void {
 const versioned = (file: string, content: string): string =>
   `/${file}?${createHash("sha256").update(content).digest("hex").slice(0, 12)}`;
 
-const [source = SAMPLE] = process.argv.slice(2);
+const [source = SAMPLE, commit] = process.argv.slice(2);
 const snapshot = loadSnapshot(source);
 const root = snapshot.service.site;
 const site = siteOf(snapshot, LANGUAGES, PAGES);
@@ -38,5 +38,5 @@ for (const located of site) {
 write("style.css", style);
 write("robots.txt", robots(root));
 write("sitemap.xml", sitemap(root, site));
-write("snapshot.json", `${JSON.stringify(snapshot)}\n`);
+write("snapshot.json", `${JSON.stringify({ commit, ...snapshot })}\n`);
 console.log(`${source}: ${site.length} pages`);

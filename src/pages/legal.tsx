@@ -33,5 +33,5 @@ const Parts = ({ parts }: { parts: Part[] }) => (
 export const legalPages = ({ text }: Context): Page[] =>
   (["terms", "privacy"] as const).map((name) => {
     const { title, summary, parts } = text[name];
-    return { path: PATHS[name], title, summary, body: <Parts parts={parts} /> };
+    return { path: PATHS[name], title, summary, listed: true, body: <Parts parts={parts} /> };
   });

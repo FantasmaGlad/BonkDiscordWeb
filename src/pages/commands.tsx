@@ -37,6 +37,7 @@ function lists(context: Context, commands: Command[]): Page[] {
     base,
     title: text.commands.title,
     summary: fill(text.commands.summary, { version: bonk }),
+    listed: true,
     turns: turns(commands, SIZE),
     show: (turn) => (
       <>

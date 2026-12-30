@@ -33,7 +33,7 @@ pnpm test
 pnpm build
 ```
 
-`pnpm build` writes `dist/` from the versioned reading, `src/snapshot/sample.json`. `pnpm snapshot` reads the bot into `snapshot.json`, and `pnpm build snapshot.json` builds from it.
+`pnpm test` opens the pages in Google Chrome, or in the program that `CHROME` names. `pnpm build` writes `dist/` from the versioned reading, `src/snapshot/sample.json`. `pnpm snapshot` reads the bot into `snapshot.json`, and `pnpm build snapshot.json` builds from it. The site is published again when that reading or the commit changes, once the tests pass.
 
 ## License
 

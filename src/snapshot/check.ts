@@ -1,11 +1,23 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 FantasmaGlad
 
+import { readFileSync } from "node:fs";
 import { CHANGES } from "../contract/changes.ts";
 import { CLI } from "../contract/cli.ts";
 import { EXAMPLES, type Played } from "../contract/examples.ts";
+import { SERVICE } from "../contract/service.ts";
 import { ContractError } from "../contract/shape.ts";
 import type { Snapshot } from "./snapshot.ts";
+
+const HOST = "public/CNAME";
+
+function checkSite({ service }: Snapshot): void {
+  const address = `https://${readFileSync(HOST, "utf8").trim()}`;
+  if (service.site !== address) {
+    const expected = `the address of ${HOST}, ${address}`;
+    throw new ContractError(`${SERVICE.address}.site`, expected, service.site);
+  }
+}
 
 function checkVersion({ status, cli, examples }: Snapshot): void {
   for (const [{ address }, { bonk }] of [
@@ -58,6 +70,7 @@ function checkOrder({ changes }: Snapshot): void {
 }
 
 export function check(snapshot: Snapshot): void {
+  checkSite(snapshot);
   checkVersion(snapshot);
   checkExamples(snapshot);
   checkOrder(snapshot);

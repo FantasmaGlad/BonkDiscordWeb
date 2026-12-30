@@ -10,7 +10,7 @@ import { pager, summaryOf, type Turn, titleOf, turns } from "../../site/pager.ts
 import type { Heading } from "../../site/title.ts";
 import type { LiveText } from "../settings.ts";
 
-const SIZE = 5;
+const SIZE = 4;
 const MOVED = ["version", "channel"];
 
 export function outline({ changes }: Publication, text: LiveText): string {
