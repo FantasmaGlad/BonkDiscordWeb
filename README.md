@@ -22,19 +22,6 @@
   <a href="https://github.com/FantasmaGlad/BonkDiscordWeb/actions/workflows/site.yml"><img src="https://github.com/FantasmaGlad/BonkDiscordWeb/actions/workflows/site.yml/badge.svg?branch=main" alt="Site"></a>
 </p>
 
-## Build
-
-Static pages, written by React and TypeScript from the read-only JSON of the bot, `https://bot.bonk-os.app`. An answer that is absent or has another form stops the build, which names the field.
-
-```bash
-pnpm install --frozen-lockfile
-pnpm lint
-pnpm test
-pnpm build
-```
-
-`pnpm test` opens the pages in Google Chrome, or in the program that `CHROME` names. `pnpm build` writes `dist/` from the versioned reading, `src/snapshot/sample.json`. `pnpm snapshot` reads the bot into `snapshot.json`, and `pnpm build snapshot.json` builds from it. The site is published again when that reading or the commit changes, once the tests pass.
-
 ## License
 
 MIT: [LICENSE](LICENSE). The name and logo of Bonk are reserved. The logos in `docs/icons/` belong to their owners.
