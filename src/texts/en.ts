@@ -279,13 +279,13 @@ export const EN = {
         title: "Other messages",
         text: [
           "Discord gives the bot the text of the messages of every channel it can read. The bot checks whether a message begins with its mention. On any server but the Bonk server, it looks no further and discards the text.",
-          "On the Bonk server, it also looks for an error code, and explains it in the help channels alone. To explain it once, it reads the latest messages there again. This text is kept in no file and no log.",
+          "On the Bonk server, it also looks for an error code, and explains it in the help channels alone. To explain it once, it reads the latest messages there again. This text is kept in no file and no log; the identifier of who writes a code stays in memory, to limit their number.",
         ],
       },
       {
         title: "Claimed issues",
         text: [
-          "For a member who claims an issue on the Bonk server, the bot writes their identifier and the end date in the post of the issue, on Discord. This is removed when the claim is released or ends, after 14 days, or when the issue closes or is no longer offered. The bot also has it in memory, never on disk.",
+          "For a member who claims an issue on the Bonk server, the bot writes their identifier and the end date in the post of the issue, on Discord. This is removed when the claim is released, after 14 days, or when the issue closes or loses its label. The bot also has it in memory, never on disk.",
           "The reminder before the end, and the notice of the end, name the member and stay in the thread.",
         ],
       },
@@ -293,7 +293,7 @@ export const EN = {
         title: "What it counts",
         text: [
           "The number of uses of each command, per hour for 90 days and in total since the start, and the time answers took, for 30 days, without the member, the server or the text of the command. The number of servers is public, without their names.",
-          "The commands and the output of recent simulations stay in memory, without their author, until they are replaced or the service restarts. The identifiers of the members and servers that use the bot, and of the members who write an error code on the Bonk server, stay in memory to limit their number.",
+          "The commands and the output of recent simulations stay in memory, without their author, until they are replaced or the service restarts. The identifiers of the members and servers that use the bot stay in memory to limit their number.",
         ],
       },
       {
