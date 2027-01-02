@@ -1,7 +1,7 @@
 {
   "status": {
     "schema_version": 4,
-    "version": "1.2.0",
+    "version": "1.4.0",
     "bonk": "0.1.17",
     "sha256": {
       "bot": "3a7ddc3f84733b5858c3987a632eb52e3503f6197b7f95c19dd97207056fce92",
@@ -339,6 +339,21 @@
             "The JSON file that bonk diagnose writes"
           ]
         ]
+      },
+      {
+        "name": "tutorial",
+        "summary": "Get a guide of Bonk, step by step",
+        "options": [
+          [
+            "guide",
+            "The guide, or words of its title; without it, all of them"
+          ]
+        ]
+      },
+      {
+        "name": "stats",
+        "summary": "Show the servers, commands and availability of the bot",
+        "options": []
       },
       {
         "name": "setup",
