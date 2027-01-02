@@ -86,11 +86,38 @@ describe("the comparison with the published reading", () => {
     }
   });
 
-  it("says nothing when the site cannot be read, which stops the publication", async () => {
-    answer("closed", 503);
-    await expect(compared()).rejects.toThrow("snapshot.json: 503");
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fetch failed")));
-    await expect(compared()).rejects.toThrow("fetch failed");
+  it("publishes again over a site that cannot be read, after several short tries", async () => {
+    const patience = vi.spyOn(AbortSignal, "timeout");
+    const told = vi.mocked(console.error);
+    const cause = new Error("certificate has expired");
+    const refused = () => vi.fn().mockRejectedValue(new TypeError("fetch failed", { cause }));
+    for (const [fetched, why] of [
+      [answer("closed", 503), "503"],
+      [answer("denied", 403), "403"],
+      [answer("<html>", 200), "JSON"],
+      [refused(), "certificate has expired"],
+    ] as const) {
+      pauses.length = 0;
+      told.mockClear();
+      vi.stubGlobal("fetch", fetched);
+      expect(await compared()).toEqual(["changed=true"]);
+      expect(fetched).toHaveBeenCalledTimes(3);
+      expect(pauses).toHaveLength(2);
+      const lines = told.mock.calls.map((line) => line.join(" "));
+      expect(lines.filter((line) => line.includes(why))).toHaveLength(3);
+      expect(lines.at(-1)).toContain("is published again");
+    }
+    for (const [wait] of patience.mock.calls) expect(wait).toBeLessThanOrEqual(10_000);
+  });
+
+  it("keeps the comparison when the site answers at another try", async () => {
+    const fetched = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError("fetch failed"))
+      .mockImplementation(async () => Response.json(PUBLISHED));
+    vi.stubGlobal("fetch", fetched);
+    expect(await compared()).toEqual(["changed=false"]);
+    expect(fetched).toHaveBeenCalledTimes(2);
   });
 
   it("refuses a history that lost a published publication, but for the oldest", async () => {

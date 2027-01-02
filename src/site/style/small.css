@@ -149,6 +149,10 @@
     height: 1.5rem;
   }
 
+  summary {
+    padding-block: 0.25rem;
+  }
+
   .points,
   details p,
   .rows li > code {
